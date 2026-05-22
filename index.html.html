@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏆 GARP SCR 2026 — Complete Exam Mastery Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #1e293b;
+            --bg-question: #0f172a;
+            --border: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --accent-blue: #3b82f6;
+            --accent-green: #22c55e;
+            --accent-red: #ef4444;
+            --accent-yellow: #eab308;
+            --accent-purple: #a855f7;
+            --accent-orange: #f97316;
+            --accent-cyan: #06b6d4;
+            --correct: #22c55e;
+            --wrong: #ef4444;
+            --trap: #f97316;
+            --tip: #3b82f6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            padding: 0;
+        }
+
+        /* Hero Header */
+        .hero {
+            background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 50%, #1a1a2e 100%);
+            padding: 60px 40px;
+            text-align: center;
+            border-bottom: 2px solid var(--accent-blue);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(59,130,246,0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 50%, rgba(168,85,247,0.06) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #3b82f6, #a855f7, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            margin-bottom: 10px;
+        }
+        .hero .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            position: relative;
+        }
+        .hero .badge {
+            display: inline-block;
+            background: rgba(59,130,246,0.15);
+            border: 1px solid rgba(59,130,246,0.3);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--accent-blue);
+            margin-top: 15px;
+            position: relative;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        /* Part Headers */
+        .part-header {
+            background: linear-gradient(135deg, var(--bg-secondary), #0f172a);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent-blue);
+            border-radius: 12px;
+            padding: 25px 30px;
+            margin: 40px 0 25px;
+        }
+        .part-header h2 {
+            font-size: 1.6rem;
+            color: var(--accent-blue);
+            margin-bottom: 5px;
+        }
+        .part-header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Chapter Headers */
+        .chapter-header {
+            background: linear-gradient(90deg, rgba(59,130,246,0.1), transparent);
+            border-left: 3px solid var(--accent-purple);
+            padding: 15px 20px;
+            margin: 35px 0 20px;
+            border-radius: 0 8px 8px 0;
+        }
+        .chapter-header h3 {
+            font-size: 1.25rem;
+            color: var(--accent-purple);
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th {
+            background: rgba(59,130,246,0.15);
+            color: var(--accent-blue);
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        td {
+            padding: 10px 16px;
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+        tr:hover td { background: rgba(59,130,246,0.05); }
+
+        /* Alert Boxes */
+        .alert {
+            padding: 16px 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+        .alert-caution {
+            background: rgba(239,68,68,0.08);
+            border: 1px solid rgba(239,68,68,0.25);
+            border-left: 4px solid var(--accent-red);
+        }
+        .alert-caution .alert-title { color: var(--accent-red); }
+        .alert-tip {
+            background: rgba(59,130,246,0.08);
+            border: 1px solid rgba(59,130,246,0.25);
+            border-left: 4px solid var(--accent-blue);
+        }
+        .alert-tip .alert-title { color: var(--accent-blue); }
+        .alert-important {
+            background: rgba(168,85,247,0.08);
+            border: 1px solid rgba(168,85,247,0.25);
+            border-left: 4px solid var(--accent-purple);
+        }
+        .alert-important .alert-title { color: var(--accent-purple); }
+        .alert-title {
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        /* Golden Rules */
+        .golden-rule {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px 22px;
+            margin: 12px 0;
+        }
+        .golden-rule h4 {
+            color: var(--accent-yellow);
+            font-size: 1rem;
+            margin-bottom: 6px;
+        }
+        .golden-rule p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Trap Table */
+        .trap-table td:first-child {
+            color: var(--accent-orange);
+            font-weight: 600;
+        }
+
+        /* Question Card */
+        .question-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            margin: 25px 0;
+            overflow: hidden;
+            transition: border-color 0.3s;
+        }
+        .question-card:hover { border-color: var(--accent-blue); }
+        .question-num {
+            background: linear-gradient(90deg, rgba(59,130,246,0.15), transparent);
+            padding: 10px 20px;
+            font-weight: 700;
+            color: var(--accent-blue);
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .question-body {
+            padding: 22px 24px;
+        }
+        .question-body .scenario {
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+            line-height: 1.8;
+        }
+        .question-body .ask {
+            color: var(--accent-cyan);
+            font-weight: 600;
+            margin-bottom: 14px;
+            font-size: 0.95rem;
+        }
+        .options {
+            list-style: none;
+            margin: 0;
+        }
+        .options li {
+            padding: 10px 16px;
+            margin: 6px 0;
+            border-radius: 8px;
+            background: rgba(15,23,42,0.5);
+            border: 1px solid var(--border);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .options li:hover {
+            border-color: var(--accent-blue);
+            background: rgba(59,130,246,0.05);
+        }
+
+        /* Answer Section — Hidden by default */
+        .answer-section {
+            border-top: 1px solid var(--border);
+            background: rgba(15,23,42,0.6);
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.3s ease;
+        }
+        .answer-section.show {
+            max-height: 3000px;
+            padding: 22px 24px;
+        }
+        .show-answer-btn {
+            display: block;
+            width: calc(100% - 48px);
+            margin: 0 24px 20px;
+            padding: 10px;
+            background: linear-gradient(90deg, rgba(59,130,246,0.15), rgba(168,85,247,0.15));
+            border: 1px solid rgba(59,130,246,0.3);
+            color: var(--accent-blue);
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .show-answer-btn:hover {
+            background: linear-gradient(90deg, rgba(59,130,246,0.25), rgba(168,85,247,0.25));
+        }
+
+        .correct-badge {
+            display: inline-block;
+            background: rgba(34,197,94,0.15);
+            border: 1px solid rgba(34,197,94,0.3);
+            color: var(--correct);
+            padding: 4px 14px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 14px;
+        }
+
+        .analysis-item {
+            padding: 8px 0;
+            font-size: 0.9rem;
+            border-bottom: 1px solid rgba(51,65,85,0.5);
+        }
+        .analysis-item:last-child { border-bottom: none; }
+        .analysis-item .icon-correct { color: var(--correct); font-weight: 700; }
+        .analysis-item .icon-wrong { color: var(--wrong); font-weight: 700; }
+
+        .trap-box {
+            background: rgba(249,115,22,0.08);
+            border: 1px solid rgba(249,115,22,0.25);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 12px 0;
+            font-size: 0.88rem;
+        }
+        .trap-box .label { color: var(--trap); font-weight: 700; }
+
+        .tip-box {
+            background: rgba(59,130,246,0.08);
+            border: 1px solid rgba(59,130,246,0.25);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 12px 0;
+            font-size: 0.88rem;
+        }
+        .tip-box .label { color: var(--tip); font-weight: 700; }
+
+        /* Mini table inside answer */
+        .mini-table {
+            width: 100%;
+            margin: 10px 0;
+            font-size: 0.85rem;
+        }
+        .mini-table th {
+            padding: 8px 12px;
+            font-size: 0.8rem;
+        }
+        .mini-table td {
+            padding: 6px 12px;
+            font-size: 0.85rem;
+        }
+
+        /* Checklist */
+        .checklist {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 15px 0;
+        }
+        .checklist h4 {
+            color: var(--accent-cyan);
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+        .checklist ul {
+            list-style: none;
+        }
+        .checklist li {
+            padding: 4px 0;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+        .checklist li::before {
+            content: '☐ ';
+            color: var(--accent-blue);
+        }
+
+        /* Highlight */
+        strong { color: var(--text-primary); }
+        .highlight { color: var(--accent-yellow); font-weight: 600; }
+        .red { color: var(--accent-red); }
+        .green { color: var(--correct); }
+        .blue { color: var(--accent-blue); }
+
+        /* Scroll to top */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 45px;
+            height: 45px;
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: none;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(59,130,246,0.4);
+        }
+
+        /* Print — Force white background, dark text */
+        @media print {
+            :root {
+                --bg-primary: #ffffff !important;
+                --bg-secondary: #f8f9fa !important;
+                --bg-card: #ffffff !important;
+                --border: #dee2e6 !important;
+                --text-primary: #1a1a1a !important;
+                --text-secondary: #444444 !important;
+            }
+            * { color: #1a1a1a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            body { background: white !important; color: #1a1a1a !important; }
+            .hero { background: #e8f0fe !important; border-bottom: 2px solid #1a73e8 !important; }
+            .hero::before { display: none !important; }
+            .hero h1 { background: none !important; -webkit-text-fill-color: #1a1a1a !important; color: #1a1a1a !important; }
+            .hero .subtitle { color: #333 !important; }
+            .hero .badge { background: #e8f0fe !important; border-color: #1a73e8 !important; color: #1a73e8 !important; }
+            .container { max-width: 100%; }
+            .part-header { background: #e8f0fe !important; border-color: #ccc !important; }
+            .part-header h2 { color: #0d47a1 !important; }
+            .part-header p { color: #333 !important; }
+            .chapter-header { background: #f3e5f5 !important; }
+            .chapter-header h3 { color: #6a1b9a !important; }
+            table { background: #ffffff !important; border: 1px solid #ccc !important; }
+            th { background: #e3f2fd !important; color: #0d47a1 !important; border: 1px solid #ccc !important; }
+            td { color: #1a1a1a !important; border: 1px solid #ddd !important; }
+            strong { color: #1a1a1a !important; }
+            .golden-rule { background: #fffde7 !important; border-color: #ccc !important; }
+            .golden-rule h4 { color: #f57f17 !important; }
+            .golden-rule p { color: #333 !important; }
+            .alert { border-color: #ccc !important; }
+            .alert-caution { background: #fce4ec !important; border-left-color: #c62828 !important; }
+            .alert-caution .alert-title { color: #c62828 !important; }
+            .alert-tip { background: #e3f2fd !important; border-left-color: #1565c0 !important; }
+            .alert-tip .alert-title { color: #1565c0 !important; }
+            .question-card { background: #fff !important; border: 1px solid #ccc !important; page-break-inside: avoid; }
+            .question-num { background: #e3f2fd !important; color: #0d47a1 !important; border-bottom: 1px solid #ccc !important; }
+            .question-body .scenario { color: #1a1a1a !important; }
+            .question-body .ask { color: #00695c !important; }
+            .options li { background: #f5f5f5 !important; border-color: #ccc !important; color: #1a1a1a !important; }
+            .answer-section { max-height: none !important; padding: 20px !important; overflow: visible !important; background: #fafafa !important; border-top: 1px solid #ccc !important; }
+            .correct-badge { background: #e8f5e9 !important; border-color: #43a047 !important; color: #2e7d32 !important; }
+            .analysis-item { color: #1a1a1a !important; border-bottom-color: #eee !important; }
+            .analysis-item .icon-correct { color: #2e7d32 !important; }
+            .analysis-item .icon-wrong { color: #c62828 !important; }
+            .trap-box { background: #fff3e0 !important; border-color: #ef6c00 !important; color: #1a1a1a !important; }
+            .trap-box .label { color: #e65100 !important; }
+            .tip-box { background: #e3f2fd !important; border-color: #1565c0 !important; color: #1a1a1a !important; }
+            .tip-box .label { color: #0d47a1 !important; }
+            .checklist { background: #f5f5f5 !important; border-color: #ccc !important; }
+            .checklist h4 { color: #00695c !important; }
+            .checklist li { color: #333 !important; }
+            .show-answer-btn { display: none !important; }
+            .scroll-top { display: none !important; }
+            .red { color: #c62828 !important; }
+            .green { color: #2e7d32 !important; }
+            .blue { color: #1565c0 !important; }
+            hr { border-top-color: #ccc !important; }
+            .mini-table th { background: #e3f2fd !important; color: #0d47a1 !important; }
+            .mini-table td { color: #1a1a1a !important; }
+            s { color: #999 !important; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero { padding: 40px 20px; }
+            .hero h1 { font-size: 1.6rem; }
+            .container { padding: 15px 12px; }
+            .question-body { padding: 16px; }
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+    <h1>🏆 GARP SCR 2026</h1>
+    <h1>Complete Exam Mastery Guide</h1>
+    <div class="subtitle">আপনার লক্ষ্য: ১০০% সঠিক উত্তর</div>
+    <div class="badge">পরীক্ষার কৌশল + ফাঁদ চেনা + Must-Know Facts + Exam-Style প্রশ্ন + বিস্তারিত ব্যাখ্যা</div>
+</div>
+
+<div class="container">
+
+<!-- ===== PART 1 ===== -->
+<div class="part-header">
+    <h2>📋 পার্ট ১: পরীক্ষার মাস্টার স্ট্র্যাটেজি</h2>
+    <p>পরীক্ষার ফরম্যাট, সোনালী নিয়ম, এবং সাধারণ ফাঁদ</p>
+</div>
+
+<h3 style="color:var(--accent-cyan); margin: 20px 0 10px;">পরীক্ষার ফরম্যাট</h3>
+<table>
+    <tr><th>বিষয়</th><th>বিবরণ</th></tr>
+    <tr><td>মোট প্রশ্ন</td><td><strong>80 MCQ</strong></td></tr>
+    <tr><td>সময়</td><td><strong>3 ঘণ্টা 30 মিনিট</strong></td></tr>
+    <tr><td>প্রতি প্রশ্নে সময়</td><td>~<strong>2.5 মিনিট</strong></td></tr>
+    <tr><td>ভাষা</td><td><strong>ইংরেজি</strong></td></tr>
+    <tr><td>Negative Marking</td><td><strong>নেই</strong> — কোনো প্রশ্ন ফাঁকা রাখবেন না!</td></tr>
+    <tr><td>পাস মার্ক</td><td>আনুমানিক <strong>~60-65%</strong></td></tr>
+</table>
+
+<h3 style="color:var(--accent-yellow); margin: 25px 0 15px;">⚡ ১০০% স্কোর করার ৫টি সোনালী নিয়ম</h3>
+
+<div class="golden-rule">
+    <h4>নিয়ম ১: "প্রশ্ন কী জিজ্ঞেস করছে" — সেটা আগে বুঝুন</h4>
+    <p>GARP প্রশ্নে প্রায়ই একটি দীর্ঘ scenario থাকে। <strong>শেষের প্রশ্নটি আগে পড়ুন</strong>, তারপর scenario পড়ুন — তাহলে কোন তথ্য গুরুত্বপূর্ণ সেটা ধরতে পারবেন।</p>
+</div>
+<div class="golden-rule">
+    <h4>নিয়ম ২: "LEAST likely", "MOST likely", "BEST describes" — হাইলাইট করুন</h4>
+    <p>পরীক্ষায় প্রায়ই "Which is <strong>LEAST</strong> likely..." জিজ্ঞেস করে। অনেকে তাড়াহুড়োয় "LEAST" মিস করে উল্টো উত্তর দেয়।</p>
+</div>
+<div class="golden-rule">
+    <h4>নিয়ম ৩: Elimination Strategy — ভুল উত্তর বাদ দিন</h4>
+    <p>4টি option থেকে 2টি সাধারণত স্পষ্টতই ভুল। বাকি 2টি থেকে <strong>"most complete" বা "most precise"</strong> উত্তরটি বেছে নিন।</p>
+</div>
+<div class="golden-rule">
+    <h4>নিয়ম ৪: সংখ্যা ও তারিখ — ফাঁদের প্রধান জায়গা</h4>
+    <p>GARP প্রশ্নে সঠিক সংখ্যার কাছাকাছি কিন্তু ভুল সংখ্যা option-এ দেয়। যেমন: 1.1°C-এর জায়গায় 1.5°C, 40%-এর জায়গায় 60%।</p>
+</div>
+<div class="golden-rule">
+    <h4>নিয়ম ৫: "সবচেয়ে সম্পূর্ণ উত্তর" বেছে নিন</h4>
+    <p>যদি একটি option বলে "শুধু A" এবং আরেকটি বলে "A, B, এবং C" — এবং সবই সঠিক — তাহলে <strong>সবচেয়ে সম্পূর্ণ উত্তরটি</strong> সঠিক।</p>
+</div>
+
+<h3 style="color:var(--accent-orange); margin: 25px 0 15px;">🎯 পরীক্ষার ৭টি সাধারণ ফাঁদ</h3>
+<table class="trap-table">
+    <tr><th>ফাঁদ</th><th>উদাহরণ</th><th>সমাধান</th></tr>
+    <tr><td>ভুল সংখ্যা</td><td>Arctic ice 60% হ্রাস (সঠিক: 40%)</td><td>সংখ্যাগুলো মুখস্থ রাখুন</td></tr>
+    <tr><td>উল্টো সংজ্ঞা</td><td>Carbon Tax ও ETS-এর সংজ্ঞা বদলে দেওয়া</td><td>পার্থক্যগুলো ভালোভাবে বুঝুন</td></tr>
+    <tr><td>আংশিক সত্য</td><td>"শুধুমাত্র Physical Risk" (সঠিক: Physical + Transition)</td><td>"শুধুমাত্র/only" দেখলে সতর্ক হন</td></tr>
+    <tr><td>ভুল বছর</td><td>Paris Agreement 2012 (সঠিক: 2015)</td><td>মূল চুক্তির বছর মনে রাখুন</td></tr>
+    <tr><td>ভুল GWP</td><td>Methane GWP = 265x (সঠিক: 28x; N₂O = 265x)</td><td>GWP কোন গ্যাসের তা মনে রাখুন</td></tr>
+    <tr><td>Scope বিভ্রান্তি</td><td>Scope 2 = value chain (সঠিক: Scope 3)</td><td>1=সরাসরি, 2=বিদ্যুৎ, 3=value chain</td></tr>
+    <tr><td>Framework মিশ্রণ</td><td>TCFD-কে emissions accounting বলা (সঠিক: GHG Protocol)</td><td>প্রতিটি framework-এর মূল কাজ জানুন</td></tr>
+</table>
+
+<hr>
+
+<!-- ===== PART 2 ===== -->
+<div class="part-header">
+    <h2>📋 পার্ট ২: অধ্যায়ভিত্তিক Must-Know Facts</h2>
+    <p>অবশ্যই মুখস্থ রাখার সংখ্যা, তারিখ, এবং ধারণা</p>
+</div>
+
+<div class="chapter-header"><h3>Chapter 1: Climate Change</h3></div>
+<table>
+    <tr><th>তথ্য</th><th>সংখ্যা</th></tr>
+    <tr><td>গত ১৫০ বছরে তাপমাত্রা বৃদ্ধি</td><td><strong>1.1°C</strong></td></tr>
+    <tr><td>Arctic sea ice হ্রাস (গত ৪০ বছরে)</td><td><strong>~40%</strong></td></tr>
+    <tr><td>সমুদ্র কত % অতিরিক্ত তাপ শোষণ করে</td><td><strong>90%+</strong> (উপরের 700m)</td></tr>
+    <tr><td>সমুদ্রপৃষ্ঠ বৃদ্ধি (গত শতক)</td><td><strong>~20 cm</strong></td></tr>
+    <tr><td>CO₂ atmospheric lifetime</td><td><strong>~500 বছর</strong></td></tr>
+    <tr><td>CO₂-এর global warming-এ অবদান</td><td><strong>~65%</strong></td></tr>
+    <tr><td>Methane (CH₄) GWP (100-yr)</td><td><strong>28x</strong> CO₂</td></tr>
+    <tr><td>Nitrous Oxide (N₂O) GWP</td><td><strong>265x</strong> CO₂</td></tr>
+    <tr><td>সূর্যের শক্তি</td><td><strong>340 W/m²</strong></td></tr>
+    <tr><td>প্রতিফলিত হয়</td><td><strong>~30%</strong></td></tr>
+    <tr><td>Keeling Curve শুরু</td><td><strong>1958</strong> সাল</td></tr>
+</table>
+
+<div class="alert alert-caution">
+    <div class="alert-title">⚠️ CAUTION — সবচেয়ে বড় ফাঁদ</div>
+    Methane GWP (<strong>28x</strong>) এবং N₂O GWP (<strong>265x</strong>) গুলিয়ে ফেলা। মনে রাখুন: <strong class="blue">M</strong>ethane = <strong class="blue">M</strong>oderate (28x), <strong class="red">N</strong>itrous = <strong class="red">N</strong>inety (265x = অনেক বেশি)
+</div>
+
+<h4 style="color:var(--accent-cyan); margin: 20px 0 10px;">মূল চুক্তি ও বছর</h4>
+<table>
+    <tr><th>চুক্তি</th><th>বছর</th><th>মূল বৈশিষ্ট্য</th></tr>
+    <tr><td>UNFCCC</td><td><strong>1992</strong></td><td>প্রথম বৈশ্বিক জলবায়ু কাঠামো</td></tr>
+    <tr><td>Kyoto Protocol</td><td><strong>1997</strong></td><td>প্রথম <strong>legally binding</strong> চুক্তি, 5% হ্রাস</td></tr>
+    <tr><td>Copenhagen Accord</td><td><strong>2009</strong></td><td>2°C লক্ষ্য প্রবর্তন, <strong>legally binding নয়</strong></td></tr>
+    <tr><td>Paris Agreement</td><td><strong>2015</strong></td><td>Well below 2°C, 1.5°C চেষ্টা, <strong>NDCs</strong></td></tr>
+</table>
+
+<div class="alert alert-tip">
+    <div class="alert-title">💡 মনে রাখার কৌশল</div>
+    ক্রমানুসারে: <strong>U</strong>NFCCC(92) → <strong>K</strong>yoto(97) → <strong>C</strong>openhagen(09) → <strong>P</strong>aris(15) — "<strong>UKCP</strong>" — "UK Climate Progress"
+</div>
+
+<div class="chapter-header"><h3>Chapter 2: Sustainability</h3></div>
+<table>
+    <tr><th>ধারণা</th><th>বিবরণ</th></tr>
+    <tr><td>Sustainability-র ৩ pillars</td><td><strong>Environmental, Social, Economic</strong></td></tr>
+    <tr><td>TBL</td><td><strong>People, Planet, Profit</strong></td></tr>
+    <tr><td>ESG</td><td><strong>Environmental, Social, Governance</strong></td></tr>
+    <tr><td>Brundtland Commission</td><td><strong>1987</strong></td></tr>
+    <tr><td>SDGs সংখ্যা</td><td><strong>17</strong>টি, লক্ষ্যমাত্রা <strong>2030</strong></td></tr>
+    <tr><td>Ecosystem Services (4 প্রকার)</td><td>Provisioning, Regulating, Cultural, Supporting</td></tr>
+    <tr><td>LCA (4 ধাপ)</td><td>Goal & Scope → Inventory → Impact Assessment → Interpretation</td></tr>
+    <tr><td>Greenwashing-এর ২ ধরন</td><td><strong>Decoupling</strong> ও <strong>Attention Deflection</strong></td></tr>
+</table>
+
+<div class="chapter-header"><h3>Chapter 3: Climate Change Risk</h3></div>
+<table>
+    <tr><th>ধারণা</th><th>বিবরণ</th></tr>
+    <tr><td>২ প্রকার Climate Risk</td><td><strong>Physical</strong> ও <strong>Transition</strong></td></tr>
+    <tr><td>Physical Risk ২ ভাগ</td><td><strong>Acute</strong> (হঠাৎ) ও <strong>Chronic</strong> (ধীরে)</td></tr>
+    <tr><td>Transition Risk ৩ ভাগ</td><td><strong>Regulatory</strong>, <strong>Market</strong>, <strong>Technological</strong></td></tr>
+    <tr><td>Risk Framework ৩ উপাদান</td><td><strong>Hazard</strong>, <strong>Exposure</strong>, <strong>Vulnerability</strong></td></tr>
+    <tr><td>TCFD ৪ pillars</td><td><strong>Governance, Strategy, Risk Management, Metrics & Targets</strong></td></tr>
+</table>
+
+<div class="alert alert-caution">
+    <div class="alert-title">⚠️ সবচেয়ে গুরুত্বপূর্ণ পার্থক্য</div>
+    <strong>Acute</strong> = হঠাৎ, চরম ঘটনা (ঝড়, বন্যা, দাবানল, তাপপ্রবাহ)<br>
+    <strong>Chronic</strong> = ধীরে ধীরে, দীর্ঘমেয়াদী (সমুদ্রপৃষ্ঠ উত্থান, গড় তাপমাত্রা বৃদ্ধি, বৃষ্টিপাতের ধরন পরিবর্তন)<br><br>
+    <strong class="red">পরীক্ষায় ফাঁদ:</strong> "Rising sea levels" কে Acute বলে দেওয়া — এটি <strong>Chronic</strong>!
+</div>
+
+<div class="chapter-header"><h3>Chapter 5: Green Finance Instruments</h3></div>
+<table>
+    <tr><th>Instrument</th><th>মূল বৈশিষ্ট্য</th></tr>
+    <tr><td><strong>Green Bond</strong></td><td>তহবিল <strong>নির্দিষ্ট</strong> সবুজ প্রকল্পে ব্যবহার <strong>আবশ্যক</strong></td></tr>
+    <tr><td><strong>SLB</strong></td><td>তহবিল <strong>সাধারণ</strong> উদ্দেশ্যে; <strong>শর্ত</strong> (coupon) sustainability target-এ বাঁধা</td></tr>
+    <tr><td><strong>Green Loan</strong></td><td>Green Bond-এর মতো কিন্তু loan ফরম্যাটে</td></tr>
+    <tr><td><strong>Climate Bond</strong></td><td>Green Bond-এর <strong>subset</strong>, শুধু জলবায়ু প্রকল্পে</td></tr>
+</table>
+
+<div class="chapter-header"><h3>Chapter 6: Climate Risk Measurement (সবচেয়ে বেশি Weightage: 13-20%)</h3></div>
+<table>
+    <tr><th>ধারণা</th><th>বিবরণ</th></tr>
+    <tr><td>Transmission Channels</td><td><strong>Micro</strong> (company-level) ও <strong>Macro</strong> (economy-wide)</td></tr>
+    <tr><td>CVaR</td><td>Traditional VaR + climate risks (transition + physical)</td></tr>
+    <tr><td>ERM Integration ৪ ধাপ</td><td>Governance → Strategy → Performance → Communication</td></tr>
+    <tr><td>Scope 1</td><td><strong>সরাসরি</strong> নির্গমন (own sources)</td></tr>
+    <tr><td>Scope 2</td><td><strong>পরোক্ষ</strong> — ক্রয়কৃত <strong>বিদ্যুৎ/তাপ</strong></td></tr>
+    <tr><td>Scope 3</td><td><strong>পরোক্ষ</strong> — সম্পূর্ণ <strong>value chain</strong></td></tr>
+</table>
+
+<div class="chapter-header"><h3>Chapter 8: Net Zero</h3></div>
+<table>
+    <tr><th>তথ্য</th><th>সংখ্যা</th></tr>
+    <tr><td>1.5°C-র জন্য emissions peak</td><td><strong>2025</strong></td></tr>
+    <tr><td>2030s-এ হ্রাস</td><td><strong>43%</strong></td></tr>
+    <tr><td>Net-zero পৌঁছাতে হবে</td><td><strong>early 2050s</strong></td></tr>
+    <tr><td>Carbon budget (1.5°C)</td><td><strong>~580 billion tonnes CO₂</strong></td></tr>
+    <tr><td>China carbon neutrality</td><td><strong>2060</strong></td></tr>
+    <tr><td>EU net-zero</td><td><strong>2050</strong></td></tr>
+    <tr><td>EU 2030 interim target</td><td><strong>55%</strong> reduction (vs 1990)</td></tr>
+</table>
+
+<div class="alert alert-tip">
+    <div class="alert-title">💡 মনে রাখুন: "25-43-50"</div>
+    Peak by 20<strong>25</strong> | Reduce <strong>43</strong>% by 2030s | Net-zero by 20<strong>50</strong>s
+</div>
+
+<hr>
+
+<!-- ===== PART 3 ===== -->
+<div class="part-header">
+    <h2>📋 পার্ট ৩: Exam-Style Questions</h2>
+    <p>প্রতিটি প্রশ্নে: ✅ কেন সঠিক | ❌ কেন ভুল | 🎯 ফাঁদ | 💡 মনে রাখার কৌশল</p>
+</div>
+
+<!-- Q1 -->
+<div class="chapter-header"><h3>📘 CHAPTER 1: Climate Change (9-13%)</h3></div>
+
+<div class="question-card" id="q1">
+    <div class="question-num">Q1</div>
+    <div class="question-body">
+        <div class="scenario">A climate risk analyst at a reinsurance company is reviewing scientific evidence of modern climate change to update the firm's catastrophe models. She compiles the following data points from recent scientific reports:<br><br>
+        I. Global average temperature has increased by approximately 1.1°C over the past 150 years.<br>
+        II. The Arctic sea ice extent has declined by approximately 60% over the past 40 years.<br>
+        III. The oceans have absorbed more than 90% of the additional heat trapped by greenhouse gases.<br>
+        IV. Global mean sea levels have risen by approximately 20 cm over the past century.</div>
+        <div class="ask">Which of the above data points are accurately stated?</div>
+        <ul class="options">
+            <li>A) I, II, and III only</li>
+            <li>B) I, III, and IV only</li>
+            <li>C) I, II, III, and IV</li>
+            <li>D) II, III, and IV only</li>
+        </ul>
+        <button class="show-answer-btn" onclick="toggleAnswer('a1')">📖 উত্তর ও বিশ্লেষণ দেখুন</button>
+    </div>
+    <div class="answer-section" id="a1">
+        <div class="correct-badge">✅ সঠিক উত্তর: B</div>
+        <div class="trap-box">
+            <span class="label">🎯 পরীক্ষার ফাঁদ:</span> Statement II-তে <strong>60%</strong> দেওয়া আছে — কিন্তু সঠিক সংখ্যা <strong>~40%</strong>। GARP পরীক্ষায় এই ধরনের "কাছাকাছি কিন্তু ভুল সংখ্যা" দিয়ে ফাঁদ পাতে।
+        </div>
+        <div class="analysis-item"><span class="icon-correct">✅</span> <strong>I সঠিক:</strong> গত ১৫০ বছরে তাপমাত্রা <strong>~1.1°C</strong> বৃদ্ধি</div>
+        <div class="analysis-item"><span class="icon-wrong">❌</span> <strong>II ভুল:</strong> Arctic sea ice <strong>~40%</strong> হ্রাস (60% নয়) — এটাই ফাঁদ!</div>
+        <div class="analysis-item"><span class="icon-correct">✅</span> <strong>III সঠিক:</strong> সমুদ্র <strong>90%+</strong> অতিরিক্ত তাপ শোষণ করে</div>
+        <div class="analysis-item"><span class="icon-correct">✅</span> <strong>IV সঠিক:</strong> সমুদ্রপৃষ্ঠ <strong>~20 cm</strong> বৃদ্ধি</div>
+        <div class="tip-box"><span class="label">💡 মনে রাখার কৌশল:</span> "<strong>40</strong> years, <strong>40</strong> percent" — দুটোই <strong>40</strong>!</div>
+    </div>
+</div>
+
+<!-- Q2 -->
+<div class="question-card" id="q2">
+    <div class="question-num">Q2</div>
+    <div class="question-body">
+        <div class="scenario">A junior analyst is preparing a memo on greenhouse gases (GHGs) for the risk committee. She writes:<br><br>
+        "Methane (CH₄) has a Global Warming Potential of 265 times that of CO₂ over a 100-year period, making it the most potent common greenhouse gas. Meanwhile, CO₂ contributes approximately 65% to global warming and has an atmospheric lifetime of around 500 years."<br><br>
+        The senior analyst reviewing the memo identifies an error.</div>
+        <div class="ask">Which part of the statement contains the error?</div>
+        <ul class="options">
+            <li>A) The claim that CO₂ contributes approximately 65% to global warming</li>
+            <li>B) The claim that CO₂ has an atmospheric lifetime of around 500 years</li>
+            <li>C) The claim that methane has a GWP of 265 times that of CO₂</li>
+            <li>D) The memo is entirely accurate and contains no errors</li>
+        </ul>
+        <button class="show-answer-btn" onclick="toggleAnswer('a2')">📖 উত্তর ও বিশ্লেষণ দেখুন</button>
+    </div>
+    <div class="answer-section" id="a2">
+        <div class="correct-badge">✅ সঠিক উত্তর: C</div>
+        <div class="trap-box">
+            <span class="label">🎯 পরীক্ষার ফাঁদ:</span> <strong>Methane-এর GWP = 28x</strong> (265x নয়)। <strong>265x হলো Nitrous Oxide (N₂O)-এর GWP।</strong> এই দুটো গুলিয়ে ফেলা সবচেয়ে সাধারণ ফাঁদ।
+        </div>
+        <div class="analysis-item"><span class="icon-correct">✅</span> <strong>A সঠিক তথ্য:</strong> CO₂ ~65% contribute করে — error নয়</div>
+        <div class="analysis-item"><span class="icon-correct">✅</span> <strong>B সঠিক তথ্য:</strong> CO₂-এর atmospheric lifetime ~500 বছর — error নয়</div>
+        <div class="analysis-item"><span class="icon-wrong">❌</span> <strong>C-তে error:</strong> Methane GWP = <strong>28x</strong>, <s>265x</s> নয়। <strong>265x = N₂O</strong></div>
+        <div class="analysis-item"><span class="icon-wrong">❌</span> <strong>D ভুল:</strong> memo-তে error আছে</div>
+        <div class="tip-box"><span class="label">💡 মনে রাখার কৌশল:</span> <strong>M</strong>ethane = <strong>M</strong>ild warming (28x) | <strong>N</strong>itrous oxide = <strong>N</strong>asty warming (265x)</div>
+    </div>
+</div>
+
+<!-- Q3 -->
+<div class="question-card" id="q3">
+    <div class="question-num">Q3</div>
+    <div class="question-body">
+        <div class="scenario">During a risk workshop, a facilitator explains the concept of radiative forcing and asks participants to identify scenarios that would produce negative radiative forcing (cooling effect).</div>
+        <div class="ask">Which of the following scenarios would result in negative radiative forcing?</div>
+        <ul class="options">
+            <li>A) A rapid expansion of cattle farming increasing atmospheric methane concentrations significantly</li>
+            <li>B) Accelerated deforestation in the Amazon basin reducing the planet's carbon absorption capacity</li>
+            <li>C) A large volcanic eruption, such as Mount Pinatubo, injecting sulfate aerosols into the stratosphere that reflect incoming solar radiation back into space</li>
+            <li>D) Continued expansion of coal-fired power generation increasing atmospheric CO₂ concentrations</li>
+        </ul>
+        <button class="show-answer-btn" onclick="toggleAnswer('a3')">📖 উত্তর ও বিশ্লেষণ দেখুন</button>
+    </div>
+    <div class="answer-section" id="a3">
+        <div class="correct-badge">✅ সঠিক উত্তর: C</div>
+        <div class="analysis-item"><span class="icon-wrong">❌</span> <strong>A ভুল:</strong> Methane বৃদ্ধি = <strong>Positive</strong> radiative forcing (warming) ↑</div>
+        <div class="analysis-item"><span class="icon-wrong">❌</span> <strong>B ভুল:</strong> Deforestation = carbon sink কমে = CO₂ বাড়ে = <strong>Positive</strong> forcing ↑</div>
+        <div class="analysis-item"><span class="icon-correct">✅</span> <strong>C সঠিক:</strong> আগ্নেয়গিরি থেকে <strong>sulfate aerosols</strong> সূর্যের আলো প্রতিফলিত করে = <strong>Negative</strong> forcing (cooling) ↓</div>
+        <div class="analysis-item"><span class="icon-wrong">❌</span> <strong>D ভুল:</strong> CO₂ বৃদ্ধি = <strong>Positive</strong> forcing (warming) ↑</div>
+        <div class="tip-box"><span class="label">💡 মনে রাখুন:</span> <strong>Positive forcing</strong> = warming = GHGs বাড়া (বেশিরভাগ জিনিস) | <strong>Negative forcing</strong> = cooling = <strong>শুধু aerosols</strong> যা আলো reflect করে</div>
+    </div>
+</div>
+
+<!-- Q4 -->
+<div class="question-card" id="q4">
+    <div class="question-num">Q4</div>
+    <div class="question-body">
+        <div class="scenario">A climate policy analyst is comparing major international climate agreements. She makes the following claim:<br><br>
+        "The Paris Agreement, adopted in 2015, is fundamentally different from the Kyoto Protocol because it imposes legally binding, quantified emission reduction targets on all signatory nations and requires them to achieve net-zero emissions by 2030."</div>
+        <div class="ask">How many factual errors does this claim contain?</div>
+        <ul class="options">
+            <li>A) No errors — the claim is entirely accurate</li>
+            <li>B) One error — the Paris Agreement does not require net-zero by 2030, but it does impose binding targets</li>
+            <li>C) Two errors — the Paris Agreement does not impose binding targets (it uses NDCs instead), and it does not require net-zero by 2030</li>
+            <li>D) Three errors — in addition to the two errors above, the Paris Agreement was adopted in 2012, not 2015</li>
+        </ul>
+        <button class="show-answer-btn" onclick="toggleAnswer('a4')">📖 উত্তর ও বিশ্লেষণ দেখুন</button>
+    </div>
+    <div class="answer-section" id="a4">
+        <div class="correct-badge">✅ সঠিক উত্তর: C</div>
+        <div class="analysis-item"><span class="icon-wrong">❌</span> <strong>Error 1:</strong> Paris Agreement <strong>legally binding targets আরোপ করে না</strong> — বরং দেশগুলোকে <strong>NDCs</strong> জমা দিতে উৎসাহিত করে</div>
+        <div class="analysis-item"><span class="icon-wrong">❌</span> <strong>Error 2:</strong> <strong>2030-এ net-zero</strong> বলা হয়নি — লক্ষ্য হলো <strong>well below 2°C</strong>, 1.5°C-তে সীমিত রাখার চেষ্টা</div>
+        <div class="analysis-item"><span class="icon-correct">✅</span> <strong>2015 সঠিক:</strong> Paris Agreement <strong>2015</strong>-তেই গৃহীত, তাই D (3 errors) ভুল</div>
+        <div class="tip-box"><span class="label">💡 Kyoto vs Paris:</span> <strong>K</strong>yoto = <strong>K</strong>ompulsory (binding, industrialized, 5%) | <strong>P</strong>aris = <strong>P</strong>ledge-based (NDCs, সব দেশ, well below 2°C)</div>
+    </div>
+</div>
+
+<!-- Q5 - Chapter 2 -->
+<div class="chapter-header"><h3>📘 CHAPTER 2: Sustainability (9-13%)</h3></div>
+
+<div class="question-card" id="q5">
+    <div class="question-num">Q5</div>
+    <div class="question-body">
+        <div class="scenario">A sustainability consultant is analyzing a company that prominently advertises its new "ocean plastic" water bottles on social media. However, an investigation reveals that:<br>
+        • The "ocean plastic" bottles represent only 0.5% of total packaging<br>
+        • The company's overall plastic waste has increased by 40% this year<br>
+        • The company's largest factory has been fined for illegal chemical dumping</div>
+        <div class="ask">This practice is an example of:</div>
+        <ul class="options">
+            <li>A) Effective Corporate Social Responsibility (CSR)</li>
+            <li>B) Decoupling — claiming to meet sustainability standards without substantial changes</li>
+            <li>C) Attention deflection — focusing on a minor green action to distract from significant environmental harm</li>
+            <li>D) Impact investing — directing resources toward sustainable initiatives</li>
+        </ul>
+        <button class="show-answer-btn" onclick="toggleAnswer('a5')">📖 উত্তর ও বিশ্লেষণ দেখুন</button>
+    </div>
+    <div class="answer-section" id="a5">
+        <div class="correct-badge">✅ সঠিক উত্তর: C</div>
+        <div class="trap-box"><span class="label">🎯 ফাঁদ:</span> <strong>Decoupling</strong> (B) ও <strong>Attention Deflection</strong> (C) — দুটোই Greenwashing, কিন্তু পার্থক্য আছে!</div>
+        <div class="analysis-item"><span class="icon-wrong">❌</span> <strong>A ভুল:</strong> genuine CSR নয় — 0.5% দিয়ে 40% waste লুকাচ্ছে</div>
+        <div class="analysis-item"><span class="icon-wrong">❌</span> <strong>B ভুল:</strong> <strong>Decoupling</strong> = sustainability standards পূরণের <strong>দাবি</strong> করা (এখানে দাবি করছে না)</div>
+        <div class="analysis-item"><span class="icon-correct">✅</span> <strong>C সঠিক:</strong> <strong>Attention Deflection</strong> = ক্ষুদ্র সবুজ পদক্ষেপ দেখিয়ে বড় ক্ষতি লুকানো</div>
+        <div class="analysis-item"><span class="icon-wrong">❌</span> <strong>D ভুল:</strong> Impact investing প্রযোজ্য নয়</div>
+        <div class="tip-box"><span class="label">💡 পার্থক্য:</span> <strong>Decoupling</strong> = "আমরা standard পূরণ করেছি" (কিন্তু করেনি) | <strong>Attention Deflection</strong> = "দেখো আমরা কী করছি!" (ছোট ভালো কাজ দেখিয়ে বড় ক্ষতি লুকানো)</div>
+    </div>
+</div>
+
+<!-- Q6 - Chapter 3 -->
+<div class="chapter-header"><h3>📘 CHAPTER 3: Climate Change Risk (9-13%)</h3></div>
+
+<div class="question-card" id="q6">
+    <div class="question-num">Q6</div>
+    <div class="question-body">
+        <div class="scenario">A global shipping company operates container ports in Vietnam, warehouses in the Netherlands, and a large vehicle fleet across Europe. The risk team identifies:<br><br>
+        I. Increasing intensity of typhoons disrupting Vietnamese port operations<br>
+        II. Long-term sea-level rise threatening Dutch warehouse facilities over 30 years<br>
+        III. EU mandate requiring all commercial fleets to be zero-emission by 2035<br>
+        IV. Major retail clients demanding carbon-neutral shipping options</div>
+        <div class="ask">Classify each risk correctly:</div>
+        <ul class="options">
+            <li>A) I = Chronic Physical; II = Acute Physical; III = Market; IV = Regulatory</li>
+            <li>B) I = Acute Physical; II = Chronic Physical; III = Regulatory; IV = Market Transition</li>
+            <li>C) I and II = Physical; III and IV = Technological Transition</li>
+            <li>D) All four are Transition Risks</li>
+        </ul>
+        <button class="show-answer-btn" onclick="toggleAnswer('a6')">📖 উত্তর ও বিশ্লেষণ দেখুন</button>
+    </div>
+    <div class="answer-section" id="a6">
+        <div class="correct-badge">✅ সঠিক উত্তর: B</div>
+        <div class="trap-box"><span class="label">🎯 ফাঁদ:</span> Acute vs Chronic, Regulatory vs Market — সঠিকভাবে শ্রেণীবিভাগ করতে হবে। A option-এ সব <strong>উল্টো</strong>!</div>
+        <div class="analysis-item"><span class="icon-correct">✅</span> <strong>I = Acute Physical:</strong> টাইফুন = <strong>হঠাৎ</strong>, চরম আবহাওয়া ঘটনা</div>
+        <div class="analysis-item"><span class="icon-correct">✅</span> <strong>II = Chronic Physical:</strong> সমুদ্রপৃষ্ঠ উত্থান = <strong>ধীরে ধীরে</strong>, 30 বছর ধরে</div>
+        <div class="analysis-item"><span class="icon-correct">✅</span> <strong>III = Regulatory Transition:</strong> EU <strong>mandate</strong> = আইন/নিয়ম</div>
+        <div class="analysis-item"><span class="icon-correct">✅</span> <strong>IV = Market Transition:</strong> <strong>ক্লায়েন্টদের চাহিদা</strong> পরিবর্তন</div>
+        <div class="tip-box"><span class="label">💡 দ্রুত নির্ণয়:</span> <strong>কে কারণে?</strong> সরকার = Regulatory | ভোক্তা = Market | প্রযুক্তি = Technological<br><strong>কত দ্রুত?</strong> হঠাৎ = Acute | ধীরে = Chronic</div>
+    </div>
+</div>
+
+<!-- Q7 - Chapter 5 -->
+<div class="chapter-header"><h3>📘 CHAPTER 5: Green & Sustainable Finance (9-13%)</h3></div>
+
+<div class="question-card" id="q7">
+    <div class="question-num">Q7</div>
+    <div class="question-body">
+        <div class="scenario"><strong>Bond X:</strong> Proceeds must be used exclusively to fund a 200 MW offshore wind farm. Annual impact reports required.<br><br>
+        <strong>Bond Y:</strong> Proceeds may be used for general corporate purposes. If the issuer fails to achieve a 40% reduction in Scope 1 and 2 emissions by 2030, the coupon rate increases by 50 basis points.</div>
+        <div class="ask">Which correctly identifies these instruments?</div>
+        <ul class="options">
+            <li>A) Bond X = Sustainability-Linked Bond; Bond Y = Green Bond</li>
+            <li>B) Bond X = Green Bond; Bond Y = Green Loan</li>
+            <li>C) Bond X = Green Bond; Bond Y = Sustainability-Linked Bond (SLB)</li>
+            <li>D) Both are Green Bonds with different requirements</li>
+        </ul>
+        <button class="show-answer-btn" onclick="toggleAnswer('a7')">📖 উত্তর ও বিশ্লেষণ দেখুন</button>
+    </div>
+    <div class="answer-section" id="a7">
+        <div class="correct-badge">✅ সঠিক উত্তর: C</div>
+        <div class="trap-box"><span class="label">🎯 ফাঁদ:</span> A option-এ সংজ্ঞা <strong>উল্টো</strong> করা হয়েছে — সাধারণ GARP ফাঁদ!</div>
+        <div class="analysis-item"><span class="icon-correct">✅</span> <strong>Bond X = Green Bond:</strong> তহবিল <strong>নির্দিষ্ট</strong> প্রকল্পে (wind farm) + impact report</div>
+        <div class="analysis-item"><span class="icon-correct">✅</span> <strong>Bond Y = SLB:</strong> তহবিল <strong>সাধারণ</strong> উদ্দেশ্যে + coupon sustainability <strong>target</strong>-এ বাঁধা</div>
+        <div class="tip-box"><span class="label">💡 সূত্র:</span> <strong>Green Bond</strong> = "Green project-এ Go" (টাকা নির্দিষ্ট জায়গায়) | <strong>SLB</strong> = "Short of target? Pay more Later" (target মিস = coupon বাড়ে)</div>
+    </div>
+</div>
+
+<!-- Q8 - Chapter 6 -->
+<div class="chapter-header"><h3>📘 CHAPTER 6: Climate Risk Measurement (13-20%) ⭐ সবচেয়ে গুরুত্বপূর্ণ!</h3></div>
+
+<div class="question-card" id="q8">
+    <div class="question-num">Q8</div>
+    <div class="question-body">
+        <div class="scenario">A credit analyst at a bank is assessing climate risk transmission channels. A large agricultural borrower in East Africa has experienced steadily declining crop yields over the past decade due to changing rainfall patterns and rising temperatures. The borrower has missed its last three loan repayments and is at risk of default.</div>
+        <div class="ask">Through which transmission channel and risk type is this climate risk manifesting?</div>
+        <ul class="options">
+            <li>A) Macroeconomic channel — as a shift in national economic activity</li>
+            <li>B) Microeconomic channel — as credit risk, where chronic physical risks increase the borrower's likelihood of default</li>
+            <li>C) Microeconomic channel — as market risk, due to commodity price changes</li>
+            <li>D) Macroeconomic channel — as financial system instability</li>
+        </ul>
+        <button class="show-answer-btn" onclick="toggleAnswer('a8')">📖 উত্তর ও বিশ্লেষণ দেখুন</button>
+    </div>
+    <div class="answer-section" id="a8">
+        <div class="correct-badge">✅ সঠিক উত্তর: B</div>
+        <div class="analysis-item"><span class="icon-wrong">❌</span> <strong>A ভুল:</strong> <strong>একটি specific borrower</strong>-এর সমস্যা — জাতীয় shift নয়</div>
+        <div class="analysis-item"><span class="icon-correct">✅</span> <strong>B সঠিক:</strong> <strong>Micro</strong> (কোম্পানি স্তর) + <strong>Credit Risk</strong> (ঋণ খেলাপি)</div>
+        <div class="analysis-item"><span class="icon-wrong">❌</span> <strong>C ভুল:</strong> Commodity price নয় — সমস্যা <strong>yield decline</strong></div>
+        <div class="analysis-item"><span class="icon-wrong">❌</span> <strong>D ভুল:</strong> একটি borrower = systemic instability <strong>নয়</strong></div>
+        <div class="tip-box"><span class="label">💡 দ্রুত নির্ণয়:</span> <strong>একটি</strong> কোম্পানি → <strong>Micro</strong> | <strong>পুরো অর্থনীতি</strong> → <strong>Macro</strong></div>
+    </div>
+</div>
+
+<!-- Q9 -->
+<div class="question-card" id="q9">
+    <div class="question-num">Q9</div>
+    <div class="question-body">
+        <div class="scenario">An analyst is explaining Scope 1, 2, and 3 emissions to a client. The analyst states: "For most large companies, Scope 2 emissions typically represent the largest share of total emissions."</div>
+        <div class="ask">Is the analyst correct?</div>
+        <ul class="options">
+            <li>A) Yes, purchased electricity is usually the dominant source</li>
+            <li>B) No, Scope 3 emissions typically represent the largest share (70-90%) because they encompass the entire value chain, and are the most difficult to measure</li>
+            <li>C) No, Scope 1 emissions are always the largest</li>
+            <li>D) Yes, but only for the energy sector</li>
+        </ul>
+        <button class="show-answer-btn" onclick="toggleAnswer('a9')">📖 উত্তর ও বিশ্লেষণ দেখুন</button>
+    </div>
+    <div class="answer-section" id="a9">
+        <div class="correct-badge">✅ সঠিক উত্তর: B</div>
+        <div class="analysis-item"><span class="icon-wrong">❌</span> <strong>A ভুল:</strong> Scope 2 গুরুত্বপূর্ণ, কিন্তু <strong>সবচেয়ে বড় নয়</strong></div>
+        <div class="analysis-item"><span class="icon-correct">✅</span> <strong>B সঠিক:</strong> <strong>Scope 3</strong> = 70-90% of total — পুরো value chain অন্তর্ভুক্ত, পরিমাপ সবচেয়ে কঠিন</div>
+        <div class="analysis-item"><span class="icon-wrong">❌</span> <strong>C ভুল:</strong> Scope 1 "সবসময়" সবচেয়ে বড় <strong>নয়</strong></div>
+        <div class="analysis-item"><span class="icon-wrong">❌</span> <strong>D ভুল:</strong> বেশিরভাগ খাতেই Scope 3 সবচেয়ে বড়</div>
+        <div class="tip-box"><span class="label">💡 "1-2-3 = Me-My Power-My World"</span><br>Scope <strong>1</strong> = <strong>Me</strong> (নিজের sources) | Scope <strong>2</strong> = <strong>My Power</strong> (ক্রয়কৃত বিদ্যুৎ) | Scope <strong>3</strong> = <strong>My World</strong> (value chain)</div>
+    </div>
+</div>
+
+<!-- Q10 - Chapter 8 -->
+<div class="chapter-header"><h3>📘 CHAPTER 8: Net Zero (4-7%)</h3></div>
+
+<div class="question-card" id="q10">
+    <div class="question-num">Q10</div>
+    <div class="question-body">
+        <div class="scenario">According to the IPCC, to limit global warming to 1.5°C, specific milestones must be met. A junior analyst presents: "Global emissions must peak by 2030, decline by 30% by the mid-2030s, and reach net zero by 2070."</div>
+        <div class="ask">How many errors does this timeline contain?</div>
+        <ul class="options">
+            <li>A) No errors — the timeline is accurate</li>
+            <li>B) One error — the peak year should be 2025</li>
+            <li>C) Three errors — peak should be 2025, reduction should be 43%, net-zero should be early 2050s</li>
+            <li>D) Two errors — peak year and net-zero year only</li>
+        </ul>
+        <button class="show-answer-btn" onclick="toggleAnswer('a10')">📖 উত্তর ও বিশ্লেষণ দেখুন</button>
+    </div>
+    <div class="answer-section" id="a10">
+        <div class="correct-badge">✅ সঠিক উত্তর: C</div>
+        <div class="trap-box"><span class="label">🎯 ফাঁদ:</span> ৩টি সংখ্যাই ভুল — কিন্তু প্রতিটি "কাছাকাছি কিন্তু ভুল" দেওয়া হয়েছে!</div>
+        <table class="mini-table">
+            <tr><th></th><th>ভুল দাবি</th><th>সঠিক তথ্য</th></tr>
+            <tr><td>Peak</td><td><s>2030</s></td><td><strong>2025</strong></td></tr>
+            <tr><td>Reduction</td><td><s>30%</s></td><td><strong>43%</strong></td></tr>
+            <tr><td>Net-zero</td><td><s>2070</s></td><td><strong>Early 2050s</strong></td></tr>
+        </table>
+        <div class="tip-box"><span class="label">💡 মনে রাখুন: "25-43-50"</span><br>Peak by 20<strong>25</strong> | Reduce <strong>43</strong>% by 2030s | Net-zero by 20<strong>50</strong>s</div>
+    </div>
+</div>
+
+<!-- Q11 - Chapter 10 -->
+<div class="chapter-header"><h3>📘 CHAPTER 10: Transition Planning & Carbon Reporting (4-7%)</h3></div>
+
+<div class="question-card" id="q11">
+    <div class="question-num">Q11</div>
+    <div class="question-body">
+        <div class="scenario">A company publishes its transition plan with:<br>
+        • Long-term target: Net-zero by 2050<br>
+        • No interim targets for 2025, 2030, or 2035<br>
+        • Scope 1 and 2 tracked, Scope 3 excluded<br>
+        • Relies primarily on purchasing carbon offsets<br>
+        • No board-level oversight of the plan</div>
+        <div class="ask">How many significant weaknesses does the plan contain?</div>
+        <ul class="options">
+            <li>A) One — the lack of interim targets</li>
+            <li>B) Two — lack of interim targets and exclusion of Scope 3</li>
+            <li>C) Three — interim targets, Scope 3, and over-reliance on offsets</li>
+            <li>D) Four — interim targets, Scope 3, offsets, and lack of governance oversight</li>
+        </ul>
+        <button class="show-answer-btn" onclick="toggleAnswer('a11')">📖 উত্তর ও বিশ্লেষণ দেখুন</button>
+    </div>
+    <div class="answer-section" id="a11">
+        <div class="correct-badge">✅ সঠিক উত্তর: D</div>
+        <div class="trap-box"><span class="label">🎯 ফাঁদ:</span> "সবচেয়ে সম্পূর্ণ উত্তর" বেছে নিন। A, B, C আংশিক সত্য — D <strong>সবচেয়ে সম্পূর্ণ</strong>।</div>
+        <table class="mini-table">
+            <tr><th>#</th><th>দুর্বলতা</th><th>কেন সমস্যা</th></tr>
+            <tr><td>1</td><td><strong>Interim targets নেই</strong></td><td>Near-term progress track করার mechanism নেই</td></tr>
+            <tr><td>2</td><td><strong>Scope 3 বাদ</strong></td><td>সবচেয়ে বড় emissions source (70-90%) উপেক্ষিত</td></tr>
+            <tr><td>3</td><td><strong>Offsets-এ অতিনির্ভরতা</strong></td><td>Credibility ক্ষুণ্ন; সরাসরি হ্রাস অগ্রাধিকার</td></tr>
+            <tr><td>4</td><td><strong>Governance নেই</strong></td><td>Board-level accountability ছাড়া বাস্তবায়ন অনিশ্চিত</td></tr>
+        </table>
+    </div>
+</div>
+
+<!-- Q12 - Cross-Chapter -->
+<div class="chapter-header"><h3>📊 Cross-Chapter: Framework Matching</h3></div>
+
+<div class="question-card" id="q12">
+    <div class="question-num">Q12</div>
+    <div class="question-body">
+        <div class="scenario">A sustainability officer needs to select the correct framework for each task:<br><br>
+        <strong>Task 1:</strong> Calculate Scope 1, 2, and 3 emissions<br>
+        <strong>Task 2:</strong> Disclose climate-related financial risks across governance, strategy, risk management, and metrics<br>
+        <strong>Task 3:</strong> Report on industry-specific material sustainability issues</div>
+        <div class="ask">Which combination correctly matches?</div>
+        <ul class="options">
+            <li>A) Task 1 = TCFD; Task 2 = GHG Protocol; Task 3 = GRI</li>
+            <li>B) Task 1 = GHG Protocol; Task 2 = TCFD; Task 3 = SASB</li>
+            <li>C) Task 1 = SASB; Task 2 = GHG Protocol; Task 3 = TCFD</li>
+            <li>D) Task 1 = GHG Protocol; Task 2 = SASB; Task 3 = TCFD</li>
+        </ul>
+        <button class="show-answer-btn" onclick="toggleAnswer('a12')">📖 উত্তর ও বিশ্লেষণ দেখুন</button>
+    </div>
+    <div class="answer-section" id="a12">
+        <div class="correct-badge">✅ সঠিক উত্তর: B</div>
+        <table class="mini-table">
+            <tr><th>Task</th><th>Framework</th><th>কেন</th></tr>
+            <tr><td>Emissions গণনা</td><td><strong>GHG Protocol</strong></td><td>Scope 1/2/3 শ্রেণীবিভাগ ও পরিমাপ</td></tr>
+            <tr><td>Risk disclosure</td><td><strong>TCFD</strong></td><td>4-pillar disclosure framework</td></tr>
+            <tr><td>Sector-specific reporting</td><td><strong>SASB</strong></td><td>Industry-specific material issues</td></tr>
+        </table>
+        <div class="tip-box"><span class="label">💡 Framework Map:</span><br>
+        <strong>G</strong>HG Protocol = <strong>G</strong>as emissions গণনা | <strong>T</strong>CFD = <strong>T</strong>elling investors (disclosure) | <strong>S</strong>ASB = <strong>S</strong>ector-specific</div>
+    </div>
+</div>
+
+<hr>
+
+<!-- ===== FINAL CHECKLIST ===== -->
+<div class="part-header" style="border-left-color: var(--accent-green);">
+    <h2 style="color:var(--accent-green);">🏁 পরীক্ষার আগে চূড়ান্ত চেকলিস্ট</h2>
+    <p>পরীক্ষার ৩০ মিনিট আগে দ্রুত পড়ুন</p>
+</div>
+
+<div class="checklist">
+    <h4>🔢 সংখ্যা চেকলিস্ট</h4>
+    <ul>
+        <li>তাপমাত্রা বৃদ্ধি: <strong>1.1°C</strong> (1.5 বা 2 নয়)</li>
+        <li>Arctic ice হ্রাস: <strong>40%</strong> (60 নয়)</li>
+        <li>সমুদ্র তাপ শোষণ: <strong>90%+</strong></li>
+        <li>সমুদ্রপৃষ্ঠ বৃদ্ধি: <strong>20 cm</strong></li>
+        <li>CO₂ lifetime: <strong>500 বছর</strong></li>
+        <li>Methane GWP: <strong>28x</strong> (265 নয়!)</li>
+        <li>N₂O GWP: <strong>265x</strong> (28 নয়!)</li>
+        <li>Emissions peak: <strong>2025</strong> (2030 নয়)</li>
+        <li>Reduction by 2030s: <strong>43%</strong> (30 নয়)</li>
+        <li>Net-zero: <strong>early 2050s</strong> (2070 নয়)</li>
+        <li>Carbon budget (1.5°C): <strong>580 bn tonnes</strong></li>
+        <li>China neutrality: <strong>2060</strong> (2050 নয়)</li>
+        <li>SDGs: <strong>17</strong>টি</li>
+        <li>EU 2030 target: <strong>55%</strong> reduction</li>
+    </ul>
+</div>
+
+<div class="checklist">
+    <h4>📋 Framework চেকলিস্ট</h4>
+    <ul>
+        <li>Emissions গণনা → <strong>GHG Protocol</strong></li>
+        <li>Risk disclosure → <strong>TCFD</strong> (4 pillars: GSRM)</li>
+        <li>Portfolio alignment → <strong>PACTA</strong></li>
+        <li>Financial losses → <strong>CVaR</strong></li>
+        <li>Sector-specific reporting → <strong>SASB</strong></li>
+        <li>Universal reporting → <strong>GRI</strong></li>
+        <li>ESG disclosure (mandatory) → <strong>SFDR</strong></li>
+        <li>Sustainable activities সংজ্ঞা → <strong>EU Taxonomy</strong></li>
+        <li>Green bond guidelines → <strong>GBP</strong> (voluntary!)</li>
+        <li>Nature risk → <strong>TNFD</strong> + <strong>LEAP</strong></li>
+        <li>International standards → <strong>IFRS S1/S2</strong></li>
+    </ul>
+</div>
+
+<div class="checklist">
+    <h4>⚖️ তুলনা চেকলিস্ট</h4>
+    <ul>
+        <li>Acute vs Chronic Physical Risk</li>
+        <li>Regulatory vs Market vs Technological Transition Risk</li>
+        <li>Green Bond vs SLB</li>
+        <li>Carbon Tax (price fixed) vs ETS (emissions capped)</li>
+        <li>Scope 1 vs 2 vs 3</li>
+        <li>TCFD vs TNFD (same pillars, different focus)</li>
+        <li>Kyoto (binding, industrialized) vs Paris (NDCs, all countries)</li>
+        <li>Territorial vs Consumption-based accounting</li>
+        <li>Adaptation vs Maladaptation</li>
+        <li>Decoupling vs Attention Deflection</li>
+    </ul>
+</div>
+
+<div style="text-align:center; padding: 40px 0; color: var(--text-secondary); font-size: 0.85rem;">
+    <p>🏆 GARP SCR 2026 — Complete Exam Mastery Guide</p>
+    <p style="margin-top: 5px;">Generated for exam preparation purposes</p>
+</div>
+
+</div><!-- /container -->
+
+<!-- Scroll to Top -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+    // Toggle answer sections
+    function toggleAnswer(id) {
+        const el = document.getElementById(id);
+        const btn = el.previousElementSibling.querySelector ? el.closest('.question-card').querySelector('.show-answer-btn') : null;
+        el.classList.toggle('show');
+        
+        // Find the button
+        const card = el.closest('.question-card');
+        const button = card.querySelector('.show-answer-btn');
+        if (el.classList.contains('show')) {
+            button.textContent = '📕 উত্তর লুকান';
+        } else {
+            button.textContent = '📖 উত্তর ও বিশ্লেষণ দেখুন';
+        }
+    }
+
+    // Scroll to top button
+    window.addEventListener('scroll', () => {
+        const btn = document.getElementById('scrollTop');
+        btn.style.display = window.scrollY > 500 ? 'block' : 'none';
+    });
+</script>
+
+</body>
+</html>
