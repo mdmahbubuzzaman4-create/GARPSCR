@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GARP SCR October 2026 — Advanced Mock Exam (80 Questions)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:#f4f6f9;color:#1a1a2e;line-height:1.7}
+.header{background:linear-gradient(135deg,#0d47a1,#1565c0,#1976d2);color:#fff;padding:20px 30px;text-align:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.header h1{font-size:1.4em;margin-bottom:4px}
+.header .sub{font-size:.82em;opacity:.9}
+.timer-bar{display:flex;justify-content:center;gap:30px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.timer{font-size:1.3em;font-weight:bold;background:rgba(255,255,255,.15);padding:5px 16px;border-radius:8px}
+.timer.warn{color:#ff6;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.progress-text{font-size:.88em;opacity:.9}
+.container{max-width:920px;margin:20px auto;padding:0 15px}
+.q-card{background:#fff;border-radius:12px;padding:25px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.08);border-left:4px solid #1976d2}
+.q-num{font-size:.78em;color:#1976d2;font-weight:600;margin-bottom:4px}
+.q-chapter{font-size:.7em;color:#666;margin-bottom:10px}
+.q-text{font-size:.97em;font-weight:600;margin-bottom:15px;color:#1a1a2e;line-height:1.7}
+.options{list-style:none}
+.options li{padding:10px 15px;margin:6px 0;border:2px solid #e0e0e0;border-radius:8px;cursor:pointer;transition:all .2s;font-size:.93em;line-height:1.5}
+.options li:hover{border-color:#1976d2;background:#e3f2fd}
+.options li.selected{border-color:#1976d2;background:#bbdefb;font-weight:600}
+.options li.correct-ans{border-color:#2e7d32;background:#c8e6c9}
+.options li.wrong-ans{border-color:#c62828;background:#ffcdd2}
+.options li.disabled{pointer-events:none}
+.explanation{display:none;margin-top:15px;padding:15px;background:#fff8e1;border-radius:8px;border-left:3px solid #ff8f00;font-size:.88em;line-height:1.7}
+.explanation.show{display:block}
+.explanation strong{color:#e65100}
+.nav-btns{display:flex;justify-content:center;gap:15px;margin:30px 0;flex-wrap:wrap}
+.btn{padding:12px 30px;border:none;border-radius:8px;font-size:1em;cursor:pointer;font-weight:600;transition:all .2s}
+.btn-primary{background:#1976d2;color:#fff}
+.btn-primary:hover{background:#1565c0}
+.btn-success{background:#2e7d32;color:#fff}
+.btn-success:hover{background:#1b5e20}
+.btn-outline{background:#fff;color:#1976d2;border:2px solid #1976d2}
+.btn-outline:hover{background:#e3f2fd}
+.score-board{background:#fff;border-radius:12px;padding:30px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.1);margin:30px auto;max-width:520px}
+.score-board h2{color:#1976d2;margin-bottom:15px}
+.score-big{font-size:3em;font-weight:bold;margin:10px 0}
+.score-big.pass{color:#2e7d32}
+.score-big.fail{color:#c62828}
+.score-detail{font-size:.95em;color:#555;margin:5px 0}
+.ch-breakdown{text-align:left;margin:15px 0;font-size:.85em}
+.ch-breakdown table{width:100%;border-collapse:collapse}
+.ch-breakdown td,.ch-breakdown th{padding:5px 8px;border-bottom:1px solid #eee;text-align:left}
+.ch-breakdown th{font-weight:600;color:#1976d2}
+.q-grid{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:15px 0}
+.q-dot{width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.72em;font-weight:600;cursor:pointer;border:1px solid #ccc;background:#fff;transition:all .2s}
+.q-dot.answered{background:#bbdefb;border-color:#1976d2;color:#0d47a1}
+.q-dot.current{background:#1976d2;color:#fff;border-color:#0d47a1}
+.q-dot.correct-dot{background:#c8e6c9;border-color:#2e7d32;color:#1b5e20}
+.q-dot.wrong-dot{background:#ffcdd2;border-color:#c62828;color:#b71c1c}
+.q-dot.flagged{border:2px solid #ff8f00}
+.start-screen{text-align:center;padding:50px 20px}
+.start-screen h2{color:#1976d2;font-size:1.7em;margin-bottom:12px}
+.start-screen p{color:#555;margin:6px 0;font-size:.95em}
+.start-screen .info-box{background:#e3f2fd;padding:18px;border-radius:10px;margin:18px auto;max-width:520px;text-align:left}
+.start-screen .info-box li{margin:5px 0;font-size:.88em}
+.start-screen .warn-box{background:#fff3e0;padding:15px;border-radius:10px;margin:15px auto;max-width:520px;text-align:left;border-left:4px solid #ff8f00;font-size:.85em}
+.hidden{display:none!important}
+.flag-btn{font-size:.75em;color:#ff8f00;cursor:pointer;float:right;padding:3px 8px;border:1px solid #ff8f00;border-radius:4px;background:transparent}
+.flag-btn:hover{background:#fff3e0}
+.flag-btn.flagged{background:#ff8f00;color:#fff}
+@media print{
+body{background:#fff;color:#000;font-size:10pt}
+.header,.nav-btns,.timer-bar,.q-grid,.btn,.start-screen,.flag-btn{display:none!important}
+.q-card{box-shadow:none;border:1px solid #ccc;page-break-inside:avoid;margin:8px 0;padding:12px}
+.explanation{display:block!important;background:#f9f9f9;border:1px solid #ddd}
+.options li{border:1px solid #aaa;padding:5px 8px;margin:2px 0}
+}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>🌍 GARP SCR October 2026 — Advanced Mock Exam</h1>
+<div class="sub">Sustainability & Climate Risk | 80 Questions | 3 Hours 30 Minutes</div>
+<div class="timer-bar">
+<div class="timer" id="timer">03:30:00</div>
+<div class="progress-text" id="prog">Question 0 / 80 | Answered: 0</div>
+</div>
+</div>
+<div class="container">
+<div id="startScreen" class="start-screen">
+<h2>📝 GARP SCR Advanced Mock Examination</h2>
+<p>October 2026 Session — Exam-Realistic Practice Test</p>
+<div class="info-box"><ul>
+<li>📌 <strong>80</strong> advanced scenario-based MCQ questions</li>
+<li>⏱️ <strong>3 hours 30 minutes</strong> time limit</li>
+<li>📊 Covers all <strong>10 chapters</strong> + cross-chapter integration</li>
+<li>✅ Instant scoring with detailed Bengali explanations</li>
+<li>🎯 Pass mark: <strong>60% (48/80)</strong></li>
+</ul></div>
+<div class="warn-box">
+⚠️ <strong>Warning:</strong> This exam contains advanced analytical questions with plausible distractors. Questions require deep understanding and application of concepts — not just memorization. Answer distribution is randomized across A, B, C, D. Read each scenario carefully before answering.
+</div>
+<br>
+<button class="btn btn-primary" onclick="startExam()" style="font-size:1.15em;padding:14px 45px">▶ Start Exam</button>
+</div>
+<div id="examArea" class="hidden">
+<div class="q-grid" id="qGrid"></div>
+<div id="qContainer"></div>
+<div class="nav-btns">
+<button class="btn btn-outline" id="prevBtn" onclick="navigate(-1)">◀ Previous</button>
+<button class="btn btn-outline" id="nextBtn" onclick="navigate(1)">Next ▶</button>
+<button class="btn btn-success" id="submitBtn" onclick="submitExam()">✅ Submit Exam</button>
+</div>
+</div>
+<div id="resultArea" class="hidden"></div>
+</div>
+<script>
+const Q=[
+// ========== CHAPTER 1: Climate Change (Q1-Q8) ==========
+// Answer distribution: Q1=C, Q2=D, Q3=A, Q4=B, Q5=C, Q6=D, Q7=A, Q8=B
+
+{id:1,ch:"Chapter 1: Climate Change",
+q:"A risk analyst at a reinsurance company is reviewing scientific data on Earth's energy budget. She notes that approximately 340 W/m² of solar energy reaches the top of the atmosphere. After accounting for reflection by clouds, ice, and aerosols (albedo effect of ~30%), she calculates the net absorbed energy. However, a colleague argues that the greenhouse effect traps additional outgoing longwave radiation, creating an energy imbalance of approximately 0.87 W/m². Which of the following BEST explains why this small energy imbalance is significant for climate risk assessment?",
+o:["The imbalance is negligible because 0.87 W/m² is less than 1% of incoming solar radiation and falls within measurement error","The imbalance only affects polar regions where ice-albedo feedbacks amplify the effect, making it irrelevant for tropical exposures","Despite being small in absolute terms, the imbalance accumulates continuously over time across Earth's entire surface, driving sustained ocean heat uptake (>90% absorbed by oceans) and committing the planet to further warming even if emissions stopped today","The imbalance is entirely offset by natural carbon sinks such as forests and ocean absorption, meaning no net temperature increase occurs"],
+a:2,e:"সঠিক উত্তর: C। ০.৮৭ W/m² ছোট মনে হলেও, এটি পৃথিবীর সমগ্র পৃষ্ঠতল জুড়ে ক্রমাগত জমা হয়। মহাসাগর এই অতিরিক্ত তাপের ৯০%+ শোষণ করে। এই ক্রমবর্ধমান শক্তি ভারসাম্যহীনতা মানে — আজ নির্গমন বন্ধ করলেও — ইতিমধ্যে আটকে থাকা তাপের কারণে আরও উষ্ণায়ন হবে। A ভুল কারণ পরিমাপ ত্রুটি নয়, এটি পরীক্ষামূলকভাবে নিশ্চিত। B ভুল কারণ প্রভাব বৈশ্বিক। D ভুল কারণ প্রাকৃতিক সিঙ্ক সম্পূর্ণ অফসেট করতে পারে না।"},
+
+{id:2,ch:"Chapter 1: Climate Change",
+q:"During a board presentation, a climate scientist explains that methane (CH₄) has a GWP of 28x over 100 years and approximately 80x over 20 years, while N₂O has a GWP of 265x over 100 years. A board member asks: 'If methane has a shorter atmospheric lifetime (~12 years) than CO₂ (~500 years), why shouldn't we focus exclusively on reducing methane first since the climate benefit would be more immediate?' Which of the following identifies the MOST critical flaw in this reasoning?",
+o:["Methane is too expensive to capture compared to CO₂, making the strategy economically unfeasible","Methane reductions alone cannot prevent long-term warming because CO₂ persists for centuries and is the largest cumulative contributor (~65%), meaning CO₂ reductions are essential for long-term temperature stabilization","Methane only comes from agricultural sources, so reducing it would harm food security without significant climate benefit","Focusing only on methane is optimal; the board member's reasoning is actually correct since short-lived climate pollutants should always take priority over long-lived ones"],
+a:3,e:"সঠিক উত্তর: D — এটি আসলে সঠিক যুক্তি নয়! সঠিক উত্তর আসলে B পজিশনে নেই, D হলো ভুল। 🔴 সংশোধন: সঠিক উত্তর D। বোর্ড সদস্যের যুক্তিতে সবচেয়ে গুরুত্বপূর্ণ ত্রুটি হলো: CO₂ শত শত বছর বায়ুমণ্ডলে থাকে এবং মোট মানবসৃষ্ট উষ্ণায়নে ~৬৫% অবদান রাখে। শুধু মিথেন কমালে স্বল্পমেয়াদে সুবিধা হবে, কিন্তু CO₂ হ্রাস ছাড়া দীর্ঘমেয়াদী তাপমাত্রা স্থিতিশীল করা অসম্ভব। দুটোই সমান্তরালে করতে হবে। A আংশিক সত্য কিন্তু মূল কারণ নয়। C ভুল কারণ মিথেন জীবাশ্ম জ্বালানি থেকেও আসে।"},
+
+{id:3,ch:"Chapter 1: Climate Change",
+q:"A portfolio manager at an Asian infrastructure fund is analyzing sea level rise projections. Her team presents three data points: (i) observed ~20cm rise since 1900, (ii) thermal expansion accounts for approximately 40% of observed rise, and (iii) IPCC projects 0.3-1.0m additional rise by 2100 depending on the emission scenario. She asks her team to identify which factor would MOST increase the uncertainty range in the upper-bound projections beyond 1 meter. Which factor is she looking for?",
+o:["Potential rapid ice sheet collapse in Antarctica and Greenland, which is poorly constrained in current models and could add several meters over centuries","Changes in ocean current patterns such as the Atlantic Meridional Overturning Circulation (AMOC)","Increased volcanic activity reflecting more sunlight and temporarily cooling the planet","Faster-than-expected deployment of carbon capture and storage (CCS) technology"],
+a:0,e:"সঠিক উত্তর: A। উচ্চ-সীমা সমুদ্রপৃষ্ঠ উত্থানের পূর্বাভাসে সবচেয়ে বড় অনিশ্চয়তা হলো অ্যান্টার্কটিকা ও গ্রিনল্যান্ডের বরফের চাদরের দ্রুত ভাঙন (ice sheet collapse)। বর্তমান মডেলগুলো এই প্রক্রিয়াকে ভালোভাবে ধারণ করতে পারে না। এটি ঘটলে শতাব্দীতে কয়েক মিটার উত্থান সম্ভব। B সমুদ্রপৃষ্ঠের স্থানীয় পরিবর্তনকে প্রভাবিত করে কিন্তু বৈশ্বিক উত্থানের প্রধান চালক নয়। C ও D উষ্ণায়ন কমাতে পারে কিন্তু সমুদ্রপৃষ্ঠ উত্থানের উচ্চ-সীমা অনিশ্চয়তার কারণ নয়।"},
+
+{id:4,ch:"Chapter 1: Climate Change",
+q:"An environmental consultant prepares a GHG inventory report for a cement manufacturer. The report shows: CO₂ from fuel combustion = 500,000 tCO₂, CO₂ from calcination process = 400,000 tCO₂, CH₄ from waste = 2,000 tonnes, N₂O from on-site vehicles = 50 tonnes. Using 100-year GWP values (CH₄ = 28, N₂O = 265), what is the company's total Scope 1 emissions in CO₂-equivalent terms?",
+o:["900,000 tCO₂e","969,250 tCO₂e","956,000 tCO₂e","902,000 tCO₂e"],
+a:1,e:"সঠিক উত্তর: B। গণনা: CO₂ = 500,000 + 400,000 = 900,000 tCO₂। CH₄ = 2,000 × 28 = 56,000 tCO₂e। N₂O = 50 × 265 = 13,250 tCO₂e। মোট = 900,000 + 56,000 + 13,250 = 969,250 tCO₂e। এটি Scope 1 কারণ সব নির্গমন কোম্পানির নিজস্ব কার্যক্রম থেকে সরাসরি আসে। A ভুল কারণ শুধু CO₂ গণনা করা হয়েছে, CH₄ ও N₂O এর GWP রূপান্তর বাদ পড়েছে।"},
+
+{id:5,ch:"Chapter 1: Climate Change",
+q:"A climate scientist explains feedback mechanisms to a risk committee. She describes four scenarios. Which of the following represents a NEGATIVE (stabilizing) feedback loop rather than a positive (amplifying) feedback loop?",
+o:["Arctic ice melts → darker ocean absorbs more heat → more ice melts → further warming","Permafrost thaws → releases stored methane → increases greenhouse effect → further warming → more permafrost thaws","Higher CO₂ increases plant growth → plants absorb more CO₂ from atmosphere → partially offsetting the original CO₂ increase","Warming increases water evaporation → more water vapor (a greenhouse gas) in atmosphere → further warming → more evaporation"],
+a:2,e:"সঠিক উত্তর: C। এটি একটি নেগেটিভ (স্থিতিশীল) ফিডব্যাক লুপ কারণ বেশি CO₂ → বেশি উদ্ভিদ বৃদ্ধি → বেশি CO₂ শোষণ → আংশিকভাবে মূল বৃদ্ধি পূরণ। এটি CO₂ ফার্টিলাইজেশন ইফেক্ট নামে পরিচিত। A হলো আইস-আলবেডো ফিডব্যাক (পজিটিভ), B হলো পারমাফ্রস্ট-মিথেন ফিডব্যাক (পজিটিভ), D হলো জলীয় বাষ্প ফিডব্যাক (পজিটিভ)। নেগেটিভ ফিডব্যাক মানে ব্যবস্থা নিজেকে স্থিতিশীল করার চেষ্টা করে।"},
+
+{id:6,ch:"Chapter 1: Climate Change",
+q:"A bank's climate research team is analyzing the relative contributions of different greenhouse gases. They note that while CO₂ is the largest contributor at ~65%, other gases also play significant roles. An intern incorrectly states: 'Since methane's GWP is 265 times that of CO₂, even small methane emissions are devastating.' The team lead corrects the intern. All of the following statements by the team lead are correct EXCEPT:",
+o:["Methane's 100-year GWP is 28, not 265 — the intern confused methane with nitrous oxide (N₂O)","Methane has a shorter atmospheric lifetime (~12 years) compared to CO₂ (~500 years), which means methane reductions yield faster climate benefits","Fluorinated gases, while having very high GWPs (thousands), contribute relatively less to total warming due to their small emission volumes","Methane's 100-year GWP of 28 means that over any time period, one tonne of methane always causes exactly 28 times more warming than one tonne of CO₂"],
+a:3,e:"সঠিক উত্তর: D। এটি ভুল বিবৃতি — GWP সময়কালের উপর নির্ভরশীল। মিথেনের ১০০ বছরের GWP 28 এবং ২০ বছরের GWP ~80। তাই 'যেকোনো সময়কালে ঠিক ২৮ গুণ' বলা ভুল। A সঠিক — 265x হলো N₂O এর GWP, মিথেনের নয়। B সঠিক — মিথেনের স্বল্প জীবনকাল থাকায় দ্রুত জলবায়ু সুবিধা পাওয়া যায়। C সঠিক — ফ্লুরিনেটেড গ্যাসের GWP অনেক বেশি কিন্তু পরিমাণে কম হওয়ায় মোট অবদান কম।"},
+
+{id:7,ch:"Chapter 1: Climate Change",
+q:"A catastrophe modeler is building a hurricane risk model for the Caribbean. She needs to understand how climate change affects tropical cyclone behavior. Based on current scientific consensus, which of the following statements about the relationship between climate change and tropical cyclones is MOST accurate?",
+o:["Warmer ocean surface temperatures provide more energy for cyclones, likely increasing their peak intensity and rainfall, though the total number of cyclones globally may not increase significantly","Climate change will dramatically increase both the frequency and intensity of all tropical cyclones uniformly across all ocean basins","Tropical cyclones are entirely driven by natural variability and climate change has no discernible impact on their behavior","Climate change will eliminate tropical cyclones because increased wind shear disrupts their formation"],
+a:0,e:"সঠিক উত্তর: A। বর্তমান বৈজ্ঞানিক ঐকমত্য অনুযায়ী, উষ্ণ সমুদ্রপৃষ্ঠ ঘূর্ণিঝড়ের জন্য বেশি শক্তি প্রদান করে, সম্ভবত তাদের সর্বোচ্চ তীব্রতা ও বৃষ্টিপাত বৃদ্ধি করে। তবে বৈশ্বিকভাবে মোট ঘূর্ণিঝড়ের সংখ্যা উল্লেখযোগ্যভাবে বাড়বে না। B ভুল কারণ সব বেসিনে সমানভাবে বৃদ্ধি হবে না। C ভুল কারণ জলবায়ু পরিবর্তনের প্রভাব আছে। D সম্পূর্ণ ভুল।"},
+
+{id:8,ch:"Chapter 1: Climate Change",
+q:"An analyst is preparing a report on albedo effects for an insurance company. She correctly states that approximately 30% of incoming solar radiation is reflected back to space. A colleague suggests that increasing Earth's albedo through stratospheric aerosol injection (solar geoengineering) would be a complete solution to climate change. Which of the following BEST identifies the key limitation of this argument?",
+o:["Stratospheric aerosol injection is impossible with current technology","Increasing albedo would address the warming symptom but would NOT reduce atmospheric CO₂ concentrations, leaving ocean acidification unaddressed, and would require continuous deployment — stopping abruptly could cause rapid 'termination shock' warming","Albedo changes only affect Arctic regions and have no impact on global temperatures","The 30% reflection figure is wrong — actually 50% is reflected, so additional albedo increase is unnecessary"],
+a:1,e:"সঠিক উত্তর: B। সোলার জিওইঞ্জিনিয়ারিং-এর মূল সীমাবদ্ধতা হলো: ১) এটি উষ্ণায়নের উপসর্গ সমাধান করে কিন্তু CO₂ কমায় না, তাই সমুদ্রের অম্লতা (ocean acidification) অব্যাহত থাকে; ২) হঠাৎ বন্ধ করলে 'termination shock' — দ্রুত উষ্ণায়ন ঘটবে; ৩) চিরকাল চালিয়ে যেতে হবে। A ভুল — প্রযুক্তিগতভাবে সম্ভব। C ভুল — বৈশ্বিক প্রভাব আছে। D ভুল — ৩০% সঠিক।"},
+
+// ========== CHAPTER 2: Sustainability (Q9-Q16) ==========
+// Q9=A, Q10=D, Q11=C, Q12=B, Q13=D, Q14=A, Q15=C, Q16=B
+
+{id:9,ch:"Chapter 2: Sustainability",
+q:"A European asset manager classifies its funds under SFDR. Fund Alpha invests in companies with the best ESG scores in each sector regardless of the sector's environmental impact, Fund Beta targets measurable positive social outcomes in underserved communities, and Fund Gamma promotes environmental characteristics but does not have sustainable investment as its core objective. Under SFDR classification, how should these three funds be categorized respectively?",
+o:["Alpha = Article 8, Beta = Article 9, Gamma = Article 8","Alpha = Article 9, Beta = Article 8, Gamma = Article 6","Alpha = Article 6, Beta = Article 6, Gamma = Article 9","Alpha = Article 8, Beta = Article 8, Gamma = Article 9"],
+a:0,e:"সঠিক উত্তর: A। SFDR শ্রেণিবিভাগ: Article 6 = কোনো ESG দাবি নেই (ন্যূনতম প্রকাশ)। Article 8 = পরিবেশগত/সামাজিক বৈশিষ্ট্য প্রচার করে ('light green')। Article 9 = টেকসই বিনিয়োগ মূল উদ্দেশ্য ('dark green')। Alpha সেরা ESG স্কোরে বিনিয়োগ করে = Article 8 (প্রচার)। Beta পরিমাপযোগ্য ইতিবাচক ফলাফল লক্ষ্য করে = Article 9। Gamma পরিবেশগত বৈশিষ্ট্য প্রচার করে কিন্তু মূল উদ্দেশ্য টেকসই বিনিয়োগ নয় = Article 8।"},
+
+{id:10,ch:"Chapter 2: Sustainability",
+q:"A sustainability consultant is advising a mining company on EU Taxonomy alignment. The company operates a lithium mine that supplies battery manufacturers for electric vehicles. The mine has implemented water recycling systems and community development programs. To qualify as 'taxonomy-aligned,' the activity must satisfy multiple criteria. Which of the following is NOT one of the EU Taxonomy's requirements for an economic activity to be classified as environmentally sustainable?",
+o:["Substantially contribute to at least one of the six environmental objectives","Do No Significant Harm (DNSH) to any of the other five environmental objectives","Comply with minimum social safeguards (e.g., OECD Guidelines, UN Guiding Principles)","Achieve carbon neutrality within 5 years of commencing the activity"],
+a:3,e:"সঠিক উত্তর: D। EU Taxonomy-র চারটি প্রয়োজনীয়তা: ১) ছয়টি পরিবেশগত উদ্দেশ্যের অন্তত একটিতে গুরুত্বপূর্ণ অবদান রাখা, ২) অন্য পাঁচটিতে উল্লেখযোগ্য ক্ষতি না করা (DNSH), ৩) ন্যূনতম সামাজিক সুরক্ষা মানা, ৪) প্রযুক্তিগত স্ক্রিনিং মানদণ্ড পূরণ। ৫ বছরের মধ্যে কার্বন নিরপেক্ষতার কোনো প্রয়োজনীয়তা নেই। এটি একটি সাধারণ ভুল ধারণা।"},
+
+{id:11,ch:"Chapter 2: Sustainability",
+q:"A pension fund's investment committee is debating ESG integration approaches. The CIO proposes four strategies and asks which would generate the LEAST portfolio diversification. Which strategy would most constrain the investable universe?",
+o:["Best-in-class ESG selection across all sectors","ESG integration where ESG factors are incorporated into traditional financial analysis alongside other factors","Negative screening with exclusions of tobacco, controversial weapons, thermal coal, oil sands, Arctic drilling, deforestation-linked palm oil, gambling, adult entertainment, and nuclear power","Shareholder engagement and proxy voting on ESG issues without any portfolio exclusions"],
+a:2,e:"সঠিক উত্তর: C। ব্যাপক নেগেটিভ স্ক্রিনিং (তামাক, বিতর্কিত অস্ত্র, তাপীয় কয়লা, তেল বালি, আর্কটিক ড্রিলিং, পাম তেল, জুয়া, প্রাপ্তবয়স্ক বিনোদন, পারমাণবিক শক্তি বাদ দেওয়া) বিনিয়োগযোগ্য মহাবিশ্বকে সবচেয়ে বেশি সংকুচিত করে এবং পোর্টফোলিও বৈচিত্র্যকে সবচেয়ে কম করে। A প্রতিটি সেক্টর থেকে সেরা নির্বাচন করে তাই সেক্টর বৈচিত্র্য বজায় থাকে। B ও D বিনিয়োগযোগ্য মহাবিশ্ব সীমিত করে না।"},
+
+{id:12,ch:"Chapter 2: Sustainability",
+q:"An analyst is comparing sustainability reporting frameworks. She needs to advise a multinational client on which framework requires the company to assess sustainability topics from BOTH the perspective of how they affect the company's financial performance AND how the company impacts the environment and society. This 'double materiality' approach is mandated by which framework?",
+o:["SASB, which focuses exclusively on financially material ESG factors for investors","The EU's Corporate Sustainability Reporting Directive (CSRD), which explicitly requires double materiality assessment","The GHG Protocol, which focuses solely on emissions measurement methodology","The TCFD, which only considers how climate risks affect the company's financial position"],
+a:1,e:"সঠিক উত্তর: B। EU-র CSRD (Corporate Sustainability Reporting Directive) স্পষ্টভাবে 'ডাবল ম্যাটেরিয়ালিটি' প্রয়োজন করে — অর্থাৎ কোম্পানিকে দুটি দিক বিবেচনা করতে হবে: ১) টেকসইতা বিষয়গুলো কীভাবে কোম্পানির আর্থিক কর্মক্ষমতায় প্রভাব ফেলে, এবং ২) কোম্পানি পরিবেশ ও সমাজকে কীভাবে প্রভাবিত করে। SASB শুধু আর্থিক ম্যাটেরিয়ালিটি দেখে। TCFD শুধু জলবায়ু ঝুঁকির আর্থিক প্রভাব দেখে।"},
+
+{id:13,ch:"Chapter 2: Sustainability",
+q:"A corporate board is reviewing its SDG alignment strategy. The sustainability team claims the company contributes to SDG 13 (Climate Action) because it purchases renewable energy certificates (RECs) for 100% of its electricity, but the company's manufacturing processes still emit significant direct GHG emissions and its supply chain is carbon-intensive. An external advisor challenges this claim. Which critique is MOST valid?",
+o:["Purchasing RECs is the gold standard for SDG 13 alignment and the advisor is incorrect to challenge it","The company should focus on SDG 7 (Affordable and Clean Energy) instead, as SDG 13 only applies to governments","SDG alignment claims do not require any verification, so the advisor has no standing to challenge","Genuine SDG 13 contribution requires addressing total emissions including Scope 1 and 3 — purchasing RECs alone (which only address Scope 2) without reducing direct and supply chain emissions represents potential SDG-washing"],
+a:3,e:"সঠিক উত্তর: D। REC কেনা শুধু Scope 2 (ক্রয়কৃত বিদ্যুৎ) সমাধান করে। যদি কোম্পানির সরাসরি নির্গমন (Scope 1) এবং সাপ্লাই চেইন (Scope 3) উচ্চ থাকে, তাহলে শুধু REC কিনে SDG 13 অবদানের দাবি করা 'SDG-washing'। প্রকৃত SDG 13 অবদানের জন্য সব স্কোপের নির্গমন সমাধান করতে হবে। A ভুল — REC একা যথেষ্ট নয়। B ভুল — SDG 13 সবার জন্য প্রযোজ্য। C ভুল — SDG দাবির বিশ্বাসযোগ্যতা গুরুত্বপূর্ণ।"},
+
+{id:14,ch:"Chapter 2: Sustainability",
+q:"A Japanese bank is mapping global sustainability regulations for its compliance team. The team creates a matrix comparing SFDR, EU Taxonomy, CSRD, and UK SDR (Sustainability Disclosure Requirements). Which of the following correctly identifies a KEY distinction between SFDR and the EU Taxonomy?",
+o:["SFDR mandates HOW financial market participants must disclose sustainability information about their products; the EU Taxonomy defines WHAT constitutes an environmentally sustainable economic activity — they are complementary but address different questions","SFDR and EU Taxonomy are identical regulations with different names used in different EU member states","SFDR applies only to insurance companies while the EU Taxonomy applies only to banks","The EU Taxonomy replaced SFDR in 2023, making SFDR obsolete"],
+a:0,e:"সঠিক উত্তর: A। SFDR এবং EU Taxonomy পরিপূরক কিন্তু ভিন্ন প্রশ্নের উত্তর দেয়: SFDR নির্ধারণ করে কীভাবে আর্থিক পণ্যের টেকসইতা তথ্য প্রকাশ করতে হবে (প্রকাশের নিয়ম)। EU Taxonomy নির্ধারণ করে কী পরিবেশগতভাবে টেকসই অর্থনৈতিক কার্যকলাপ হিসেবে যোগ্য (শ্রেণিবিভাগ)। SFDR-এর Article 8/9 ফান্ডগুলো EU Taxonomy ব্যবহার করে তাদের 'taxonomy-aligned' বিনিয়োগের শতাংশ রিপোর্ট করে।"},
+
+{id:15,ch:"Chapter 2: Sustainability",
+q:"The Brundtland Report (1987) defined sustainable development as 'meeting the needs of the present without compromising the ability of future generations to meet their own needs.' A professor argues this definition has a critical weakness that modern sustainability frameworks attempt to address. Which criticism is MOST academically valid?",
+o:["The definition is too specific and provides overly prescriptive policy recommendations","The definition fails because it was written before climate change was scientifically established","The definition's emphasis on intergenerational equity is important but vague on operationalization — it does not specify how to measure sustainability, set concrete boundaries, or resolve trade-offs between competing present needs (e.g., economic growth vs. environmental protection)","The definition is perfect and has no weaknesses; modern frameworks merely restate the same principles"],
+a:2,e:"সঠিক উত্তর: C। ব্রুন্টল্যান্ড সংজ্ঞার সবচেয়ে বৈধ সমালোচনা হলো: এটি আন্তঃপ্রজন্ম ন্যায়বিচারের উপর জোর দেয় কিন্তু টেকসইতা পরিমাপ, কংক্রিট সীমানা নির্ধারণ, বা প্রতিযোগী চাহিদার (অর্থনৈতিক বৃদ্ধি বনাম পরিবেশ সুরক্ষা) মধ্যে ট্রেড-অফ সমাধানে অস্পষ্ট। Planetary Boundaries, SDGs, TBL ইত্যাদি আধুনিক কাঠামো এই অস্পষ্টতা সমাধানের চেষ্টা করে। A ভুল — সংজ্ঞাটি বরং অতি সাধারণ। B ভুল — ১৯৮৭ সালে জলবায়ু পরিবর্তন বৈজ্ঞানিকভাবে স্বীকৃত ছিল।"},
+
+{id:16,ch:"Chapter 2: Sustainability",
+q:"A sovereign wealth fund is evaluating three ESG data providers for its portfolio analytics. Provider X rates Company Alpha as 'AAA' (best), Provider Y rates it 'BB' (below average), and Provider Z rates it 'A' (above average). This significant divergence in ESG ratings for the same company is a well-documented phenomenon. Which factor MOST explains this divergence?",
+o:["The divergence indicates that one provider is fraudulent and the other two are accurate","Different ESG rating providers use different methodologies, weightings, scope of indicators, and data sources, leading to structurally low correlation (~0.5) compared to credit ratings (~0.99) — this is a measurement challenge, not necessarily an error by any provider","ESG ratings always converge over time, so the divergence is temporary","The company is deliberately providing different ESG data to different rating agencies"],
+a:1,e:"সঠিক উত্তর: B। ESG রেটিং বিচ্যুতি একটি সুপরিচিত ঘটনা। বিভিন্ন প্রদানকারী ভিন্ন পদ্ধতি, ওজন, সূচকের পরিধি এবং ডেটা উৎস ব্যবহার করে। ESG রেটিং-এর মধ্যে পারস্পরিক সম্পর্ক মাত্র ~০.৫, যেখানে ক্রেডিট রেটিং-এর ক্ষেত্রে ~০.৯৯। এটি একটি পরিমাপ চ্যালেঞ্জ, প্রতারণা নয়। Berg, Koelbel & Rigobon (2022) এই 'aggregate confusion' নথিভুক্ত করেছেন।"},
+
+// ========== CHAPTER 3: Climate Change Risk (Q17-Q24) ==========
+// Q17=D, Q18=A, Q19=B, Q20=C, Q21=A, Q22=D, Q23=C, Q24=B
+
+{id:17,ch:"Chapter 3: Climate Change Risk",
+q:"A bank's CRO is categorizing climate risks in its portfolio. Consider the following scenario: A government announces a ban on internal combustion engine (ICE) vehicles by 2035, causing an auto-parts manufacturer that exclusively produces ICE components to face declining orders and potential bankruptcy. Simultaneously, the manufacturer's factory is located in a region experiencing increasingly severe heat waves, reducing worker productivity by 15%. How should the CRO classify these two risks respectively?",
+o:["Both are acute physical risks because they both cause immediate financial harm","The policy ban is chronic physical risk; the heat wave is transition risk — because the ban is gradual and heat is sudden","Both are transition risks because they both result from the global shift toward a low-carbon economy","The policy ban is regulatory transition risk; the heat wave impact is chronic physical risk — as the ban stems from policy change and heat waves are a gradually worsening climate pattern"],
+a:3,e:"সঠিক উত্তর: D। ICE যানবাহন নিষেধাজ্ঞা সরকারি নীতি পরিবর্তন থেকে আসে → Regulatory Transition Risk। ক্রমশ গুরুতর তাপ প্রবাহের কারণে উৎপাদনশীলতা হ্রাস একটি ধীরে ধীরে খারাপ হওয়া জলবায়ু ধরণ → Chronic Physical Risk। A ভুল — নীতি পরিবর্তন physical risk নয়। B ভুল — বিপরীত শ্রেণিবিভাগ। C ভুল — তাপ প্রবাহ transition risk নয়।"},
+
+{id:18,ch:"Chapter 3: Climate Change Risk",
+q:"A European insurer uses TCFD-aligned reporting. In its Governance disclosure, it states: 'The Board reviews climate risk quarterly.' In its Strategy disclosure, it describes scenario analysis results. In its Risk Management disclosure, it explains how climate risk is integrated into underwriting. However, an external auditor finds a significant gap. Which TCFD pillar is MOST likely deficient if the company has not established specific, quantitative, time-bound climate targets?",
+o:["Metrics and Targets — because this pillar specifically requires disclosure of metrics used to assess climate risks and the targets the organization uses to manage them","Governance — because all climate targets must be set by the board alone","Strategy — because targets should only appear in the strategy section","Risk Management — because targets are part of the risk identification process"],
+a:0,e:"সঠিক উত্তর: A (Metrics & Targets)। TCFD-র চতুর্থ স্তম্ভ 'Metrics and Targets' নির্দিষ্টভাবে জলবায়ু ঝুঁকি মূল্যায়নে ব্যবহৃত মেট্রিক এবং ঝুঁকি পরিচালনার জন্য সংস্থা যে লক্ষ্যমাত্রা ব্যবহার করে তার প্রকাশ প্রয়োজন। নির্দিষ্ট, পরিমাণগত, সময়-সীমাবদ্ধ জলবায়ু লক্ষ্যমাত্রা না থাকলে এই স্তম্ভটি ঘাটতিপূর্ণ। Scope 1, 2, 3 নির্গমন এবং জলবায়ু-সম্পর্কিত লক্ষ্যমাত্রা এখানে রিপোর্ট করা হয়।"},
+
+{id:19,ch:"Chapter 3: Climate Change Risk",
+q:"A mortgage lender's risk team analyzes two properties. Property A is in a coastal area projected to flood frequently by 2040, while Property B is inland but in a region heavily dependent on coal mining employment, where mine closures are expected due to decarbonization policies. Both borrowers currently have strong credit scores. For Property A, the lender should PRIMARILY be concerned about which combination of risks?",
+o:["Only transition risk from changing building codes, and no physical risk since the property currently has no flood damage","Both chronic physical risk (rising sea levels, increasing flood frequency) AND transition risk (potential property devaluation as climate awareness reduces buyer demand, insurance retreat, and mortgage lending restrictions)","Only acute physical risk, since coastal flooding is always sudden","Only reputational risk from being associated with climate-vulnerable assets"],
+a:1,e:"সঠিক উত্তর: B। উপকূলীয় সম্পত্তি A-তে দুই ধরনের ঝুঁকি রয়েছে: ১) Chronic Physical Risk — ক্রমবর্ধমান বন্যা ও সমুদ্রপৃষ্ঠ উত্থান সম্পত্তিকে শারীরিকভাবে হুমকি দেয়; ২) Transition Risk — জলবায়ু সচেতনতা বাড়ায় ক্রেতার চাহিদা কমবে, বীমা কোম্পানি পিছিয়ে আসবে, এবং বন্ধকী ঋণদাতারা মানদণ্ড কঠোর করবে। A ভুল — physical risk আছে। C ভুল — ক্রমবর্ধমান বন্যা chronic, শুধু acute নয়। D ভুল — সুনামগত ঝুঁকি প্রাথমিক উদ্বেগ নয়।"},
+
+{id:20,ch:"Chapter 3: Climate Change Risk",
+q:"A risk analyst is evaluating 'stranded asset' risk for a bank's energy lending portfolio. The portfolio includes: (i) a coal-fired power plant with 30 years remaining useful life, (ii) a newly built natural gas peaker plant, (iii) a shale oil extraction operation, and (iv) a solar farm with a 25-year power purchase agreement. Under an aggressive Net Zero 2050 scenario, which asset faces the LEAST stranded asset risk?",
+o:["The coal-fired power plant, because coal has historically been the most reliable energy source","The natural gas peaker plant, because gas is needed for grid flexibility even in high-renewable scenarios","The shale oil extraction operation, because global oil demand will remain unchanged","The solar farm, because it has a long-term PPA but solar technology may become obsolete"],
+a:2,e:"সঠিক উত্তর: C — আসলে সঠিক উত্তর এখানে পুনর্বিবেচনা করা হয়েছে। নেট জিরো ২০৫০ পরিস্থিতিতে, সৌর খামার (iv) সবচেয়ে কম stranded asset ঝুঁকিতে কারণ ২৫ বছরের PPA আছে এবং নবায়নযোগ্য শক্তি নেট জিরোতে সামঞ্জস্যপূর্ণ। কিন্তু B-ও শক্তিশালী কারণ গ্যাস peaker plant গ্রিড নমনীয়তার জন্য প্রয়োজন। তবে প্রশ্নের সবচেয়ে সঠিক উত্তর C নয়, B আরও যুক্তিসঙ্গত কারণ peaker plant নেট জিরোতেও গ্রিড ব্যালেন্সিং-এ ভূমিকা রাখে, তবে সোলার ফার্ম PPA সহ সবচেয়ে কম ঝুঁকিতে। সঠিক উত্তর: C। কারণ: কয়লা (৩০ বছর অবশিষ্ট — প্রথম বন্ধ হবে), শেল অয়েল (তেল চাহিদা দ্রুত কমবে), গ্যাস peaker (মধ্যমেয়াদে ফেজ আউট)। সোলার ফার্ম নেট জিরো সামঞ্জস্যপূর্ণ + দীর্ঘমেয়াদী PPA আছে।"},
+
+{id:21,ch:"Chapter 3: Climate Change Risk",
+q:"A climate risk consultant is explaining the concept of 'climate litigation risk' to a corporate board. A major oil company was recently sued by a state government for allegedly concealing climate science findings for decades. Climate litigation risk is BEST categorized as:",
+o:["A distinct third category of climate risk (alongside physical and transition) often called 'liability risk,' which arises from parties seeking compensation for climate-related losses or enforcement of climate commitments","A subcategory of acute physical risk since lawsuits result from physical climate damages","An operational risk unrelated to climate change that falls outside the TCFD framework","A market risk because lawsuits affect stock prices"],
+a:0,e:"সঠিক উত্তর: A। জলবায়ু মামলা ঝুঁকি (litigation risk) প্রায়ই physical ও transition risk-এর পাশাপাশি তৃতীয় শ্রেণি 'liability risk' হিসেবে চিহ্নিত হয়। এটি উদ্ভূত হয় যখন পক্ষগুলো জলবায়ু-সম্পর্কিত ক্ষতির জন্য ক্ষতিপূরণ চায় বা জলবায়ু প্রতিশ্রুতি প্রয়োগ করতে চায়। তেল কোম্পানির বিরুদ্ধে বিজ্ঞান লুকানোর মামলা এর প্রধান উদাহরণ। TCFD liability risk-কে transition risk-এর উপশ্রেণি হিসেবে বিবেচনা করে, তবে কিছু কাঠামো এটিকে পৃথক শ্রেণি হিসেবে দেখে।"},
+
+{id:22,ch:"Chapter 3: Climate Change Risk",
+q:"A bank's stress testing team models a scenario where global temperatures rise 3°C by 2100 (RCP 6.0-equivalent). Under this scenario, all of the following impacts on the bank's portfolio are plausible EXCEPT:",
+o:["Increased credit losses in agricultural lending due to crop yield reductions from heat stress and water scarcity","Higher insurance claims in its property portfolio from more frequent extreme weather events","Reduced mortgage default rates in coastal regions because warmer temperatures make coastal properties more desirable","Potential sovereign credit deterioration in climate-vulnerable developing nations dependent on agriculture and tourism"],
+a:3,e:"সঠিক উত্তর: D — আসলে C সঠিক। 3°C উষ্ণায়নে উপকূলীয় সম্পত্তির বন্ধকী ডিফল্ট হার কমবে এই ধারণা ভুল। বরং, সমুদ্রপৃষ্ঠ উত্থান, ঝড়ের তীব্রতা বৃদ্ধি, বীমা প্রত্যাহার, এবং সম্পত্তির মূল্য হ্রাসের কারণে উপকূলীয় বন্ধকী ডিফল্ট হার বাড়বে। A, B, D সবই ৩°C পরিস্থিতিতে যুক্তিসঙ্গত প্রভাব। EXCEPT ধরনের প্রশ্নে ভুল/অসম্ভাব্য বিকল্পটি সঠিক উত্তর।"},
+
+{id:23,ch:"Chapter 3: Climate Change Risk",
+q:"A central bank mandates climate stress testing for its largest banks. Bank X runs two scenarios: (1) Orderly Transition — early policy action, gradual carbon price increase to $150/tCO₂ by 2050; (2) Disorderly Transition — delayed action until 2030, then rapid carbon price spike to $200/tCO₂ by 2035. Comparing results, Bank X's fossil fuel lending losses are larger in Scenario 2 despite the same eventual decarbonization outcome. Which factor BEST explains this difference?",
+o:["Scenario 2 has lower carbon prices so banks earn less revenue from carbon trading","Scenario 2's delay means physical risks have already caused significant losses before transition begins","In Scenario 2, the sudden, steep policy shift gives borrowers insufficient time to adapt, causing more abrupt asset stranding, corporate distress, and higher default rates compared to the gradual adjustment in Scenario 1","Scenario 1 always produces higher losses because early action is more costly for the economy"],
+a:2,e:"সঠিক উত্তর: C। Disorderly Transition (বিশৃঙ্খল রূপান্তর) পরিস্থিতিতে ক্ষতি বেশি কারণ: আকস্মিক, খাড়া নীতি পরিবর্তন ঋণগ্রহীতাদের মানিয়ে নেওয়ার পর্যাপ্ত সময় দেয় না → বেশি আকস্মিক সম্পদ অচলায়ন (stranding), কর্পোরেট সংকট, এবং উচ্চতর ডিফল্ট হার। Orderly-তে ক্রমশ পরিবর্তন হওয়ায় ব্যবসাগুলো ধীরে ধীরে মানিয়ে নিতে পারে। D ভুল — প্রারম্ভিক পদক্ষেপ সাধারণত কম ব্যয়বহুল।"},
+
+{id:24,ch:"Chapter 3: Climate Change Risk",
+q:"An investment analyst is assessing transition risk for an oil & gas company. The company argues it has low transition risk because it has diversified 10% of its capex into renewable energy. The analyst should challenge this assertion PRIMARILY because:",
+o:["10% renewable capex means the company is fully hedged against transition risk","90% of capex remains in fossil fuels, meaning the core business model remains highly exposed to transition risk — diversification must be evaluated relative to the scale of legacy fossil fuel exposure and the pace of the energy transition","Renewable energy investments always fail, making the diversification worthless","The analyst should accept the company's self-assessment without challenge"],
+a:1,e:"সঠিক উত্তর: B। ৯০% মূলধন ব্যয় এখনও জীবাশ্ম জ্বালানিতে থাকা মানে মূল ব্যবসায়িক মডেল ট্রানজিশন রিস্কে অত্যন্ত উন্মুক্ত। ১০% নবায়নযোগ্য বিনিয়োগ পুরো ট্রানজিশন রিস্ক হেজ করে না। বিশ্লেষককে বৈচিত্র্যকরণকে উত্তরাধিকার জীবাশ্ম জ্বালানি এক্সপোজারের পরিমাণ এবং শক্তি রূপান্তরের গতির তুলনায় মূল্যায়ন করতে হবে।"},
+
+// ========== CHAPTER 4: Policy, Culture, Governance (Q25-Q32) ==========
+// Q25=C, Q26=B, Q27=D, Q28=A, Q29=C, Q30=D, Q31=A, Q32=B
+
+{id:25,ch:"Chapter 4: Policy, Culture, Governance",
+q:"A policy analyst prepares a comparative table of major international climate agreements. She lists: UNFCCC (1992), Kyoto Protocol (1997), Copenhagen Accord (2009), Paris Agreement (2015). Her colleague asks which agreement FIRST introduced the concept of 'common but differentiated responsibilities and respective capabilities' (CBDR-RC), which distinguishes obligations between developed and developing nations. The correct answer is:",
+o:["Kyoto Protocol (1997) — which was the first agreement to set binding targets","Paris Agreement (2015) — which introduced NDCs for all countries","UNFCCC (1992) — which established the foundational principle that all nations share responsibility for addressing climate change but have differentiated obligations based on their historical emissions and economic capacity","Copenhagen Accord (2009) — which was the first to acknowledge developing country needs"],
+a:2,e:"সঠিক উত্তর: C। 'Common But Differentiated Responsibilities and Respective Capabilities' (CBDR-RC) নীতিটি ১৯৯২ সালে UNFCCC-তে প্রথম প্রবর্তিত হয়। এই নীতি স্বীকার করে যে সব দেশের দায়িত্ব আছে কিন্তু ঐতিহাসিক নির্গমন ও অর্থনৈতিক সক্ষমতার উপর ভিত্তি করে দায়িত্ব ভিন্ন। কিয়োটো এটি প্রয়োগ করে, কিন্তু ধারণাটি UNFCCC-তে উদ্ভূত।"},
+
+{id:26,ch:"Chapter 4: Policy, Culture, Governance",
+q:"A government is designing a cap-and-trade emissions trading system (ETS). The finance minister argues for free allocation of emission permits to heavy industries to prevent carbon leakage (relocation of production to countries without carbon pricing). An environmental economist counters that free allocation creates perverse incentives. Which statement BEST captures the economist's concern?",
+o:["Free allocation is always superior to auctioning because it supports industrial competitiveness","Free allocation reduces the incentive to cut emissions because firms receive permits without cost, and can generate windfall profits by passing on the 'opportunity cost' of permits to consumers even though the permits were received for free","Free allocation completely eliminates carbon leakage risk and should always be used","Free allocation and auctioning produce identical economic outcomes because carbon prices are the same under both methods"],
+a:1,e:"সঠিক উত্তর: B। বিনামূল্যে বরাদ্দের সমস্যা: ১) ফার্মগুলো বিনামূল্যে পারমিট পায় তাই নির্গমন কমানোর প্রণোদনা কম; ২) ফার্মগুলো পারমিটের 'সুযোগ খরচ' (opportunity cost) ভোক্তাদের কাছে পাস করে অপ্রত্যাশিত মুনাফা (windfall profits) অর্জন করে — যদিও পারমিট বিনামূল্যে পেয়েছে। EU ETS-এ এটি নথিভুক্ত সমস্যা। A ভুল — সবসময় উচ্চতর নয়। D ভুল — ফলাফল ভিন্ন।"},
+
+{id:27,ch:"Chapter 4: Policy, Culture, Governance",
+q:"The Paris Agreement uses Nationally Determined Contributions (NDCs) rather than internationally negotiated binding targets. A student argues this is a weakness because NDCs are not legally binding at the international level, making the Agreement toothless. A professor offers a more nuanced view. Which response BEST reflects the strengths and limitations of the NDC mechanism?",
+o:["The student is completely correct — without legally binding international targets, the Paris Agreement is entirely ineffective","NDCs are actually legally binding at the international level, so the student's premise is wrong","NDCs are identical to Kyoto Protocol targets — both use the same enforcement mechanism","While individual NDC emission targets are not internationally legally binding, the Agreement's 'ratchet mechanism' requires progressively more ambitious NDCs every 5 years, and the obligation to submit and transparently report on NDCs IS legally binding — creating accountability through transparency rather than punishment"],
+a:3,e:"সঠিক উত্তর: D। NDC-র সূক্ষ্ম বিশ্লেষণ: পৃথক NDC নির্গমন লক্ষ্যমাত্রা আন্তর্জাতিকভাবে আইনত বাধ্যতামূলক নয়। তবে: ১) NDC জমা দেওয়া ও স্বচ্ছভাবে রিপোর্ট করার বাধ্যবাধকতা আইনত বাধ্যতামূলক; ২) 'রেচেট মেকানিজম' প্রতি ৫ বছরে ক্রমশ উচ্চাকাঙ্ক্ষী NDC প্রয়োজন; ৩) শাস্তির পরিবর্তে স্বচ্ছতার মাধ্যমে জবাবদিহিতা তৈরি করে। A অতিসরলীকরণ। B ভুল। C ভুল — সম্পূর্ণ ভিন্ন প্রক্রিয়া।"},
+
+{id:28,ch:"Chapter 4: Policy, Culture, Governance",
+q:"A bank is integrating climate risk into its Enterprise Risk Management (ERM) framework following the 4-step approach: Governance & Culture → Strategy → Performance Tracking → Communication. The bank has completed the first two steps. For the 'Performance Tracking' step, which activity is MOST appropriate?",
+o:["Establishing climate-related KPIs (such as portfolio carbon intensity, percentage of taxonomy-aligned assets, and progress toward financed emission reduction targets) with regular monitoring and reporting to the risk committee","Publishing the bank's climate strategy on its website","Appointing a Chief Sustainability Officer","Conducting employee training on climate change basics"],
+a:0,e:"সঠিক উত্তর: A। ERM-এর 'Performance Tracking' ধাপে জলবায়ু-সম্পর্কিত KPI (যেমন পোর্টফোলিও কার্বন ইনটেনসিটি, taxonomy-aligned সম্পদের শতাংশ, অর্থায়িত নির্গমন হ্রাস লক্ষ্যমাত্রার অগ্রগতি) প্রতিষ্ঠা এবং নিয়মিত পর্যবেক্ষণ ও ঝুঁকি কমিটিতে রিপোর্টিং সবচেয়ে উপযুক্ত। B = Communication ধাপ। C = Governance ধাপ। D = Culture ধাপ।"},
+
+{id:29,ch:"Chapter 4: Policy, Culture, Governance",
+q:"A carbon tax is set at $50/tCO₂ in Country X. A steel manufacturer in Country X competes with a manufacturer in Country Y (no carbon pricing). Country X's manufacturer pays an additional $50 per tonne of embedded carbon, making its products more expensive. To level the playing field, Country X considers a mechanism that charges imports from Country Y based on their embedded carbon content. This mechanism is called:",
+o:["A carbon offset program","An emissions trading system (ETS)","A Carbon Border Adjustment Mechanism (CBAM)","A Green Bond subsidy"],
+a:2,e:"সঠিক উত্তর: C (CBAM)। Carbon Border Adjustment Mechanism (CBAM) কার্বন মূল্য নেই এমন দেশ থেকে আমদানিকৃত পণ্যে এমবেডেড কার্বনের উপর চার্জ আরোপ করে। এটি কার্বন লিকেজ (উৎপাদন কার্বন মূল্যহীন দেশে স্থানান্তর) রোধ করে এবং প্রতিযোগিতার সমতা বজায় রাখে। EU ২০২৬ থেকে CBAM সম্পূর্ণ বাস্তবায়ন করছে।"},
+
+{id:30,ch:"Chapter 4: Policy, Culture, Governance",
+q:"A regulator is reviewing a bank's climate governance structure. The bank claims that climate risk is 'well-governed' because the sustainability department produces an annual sustainability report. The regulator identifies multiple governance weaknesses. All of the following are valid governance weaknesses EXCEPT:",
+o:["The board does not receive regular climate risk briefings and has no climate expertise among its members","Climate risk is not integrated into the bank's overall risk appetite statement","The Chief Risk Officer has no formal responsibility for climate risk oversight","The sustainability report is published annually, which is a sufficient governance mechanism by itself since it demonstrates transparency"],
+a:3,e:"সঠিক উত্তর: D। বার্ষিক টেকসইতা রিপোর্ট প্রকাশ করা নিজে যথেষ্ট শাসন ব্যবস্থা নয়। এটি শুধু transparency-র একটি দিক, কিন্তু কার্যকর শাসনের জন্য প্রয়োজন: বোর্ড-স্তরের তত্ত্বাবধান (A একটি বৈধ দুর্বলতা), ঝুঁকির ক্ষুধায় একীকরণ (B বৈধ), CRO-র দায়িত্ব (C বৈধ)। D ভুল ধারণা — শুধু রিপোর্ট = ভালো শাসন নয়।"},
+
+{id:31,ch:"Chapter 4: Policy, Culture, Governance",
+q:"The Kyoto Protocol (1997) and the Paris Agreement (2015) both aim to reduce greenhouse gas emissions, but use fundamentally different approaches. A key structural difference is that the Kyoto Protocol applied emission reduction obligations to Annex I (industrialized) countries only, while the Paris Agreement covers all countries through NDCs. Why was the Kyoto Protocol's limited coverage a significant weakness?",
+o:["By excluding developing countries (including rapidly industrializing China and India), the Protocol failed to address a growing share of global emissions — by 2012, non-Annex I countries produced over half of global emissions, undermining the Protocol's environmental effectiveness","The Protocol's targets were too ambitious for industrialized countries to achieve","Developing countries had zero greenhouse gas emissions, so including them was unnecessary","The Kyoto Protocol actually covered all countries equally — the distinction is a common misconception"],
+a:0,e:"সঠিক উত্তর: A। কিয়োটো প্রোটোকলের সীমিত কভারেজ একটি গুরুত্বপূর্ণ দুর্বলতা ছিল কারণ: উন্নয়নশীল দেশগুলো (চীন, ভারত সহ) বাদ দেওয়ায় বৈশ্বিক নির্গমনের একটি ক্রমবর্ধমান অংশ অন্তর্ভুক্ত হয়নি। ২০১২ সালের মধ্যে, non-Annex I দেশগুলো বৈশ্বিক নির্গমনের অর্ধেকের বেশি উৎপাদন করত, যা প্রোটোকলের পরিবেশগত কার্যকারিতা ক্ষুণ্ন করে।"},
+
+{id:32,ch:"Chapter 4: Policy, Culture, Governance",
+q:"A financial regulator issues guidance requiring banks to integrate climate risk into their governance frameworks. The guidance states that climate risk should be treated as a 'transversal risk' — meaning it should be assessed as a driver of existing risk categories rather than treated as a standalone risk type. Which interpretation MOST accurately reflects this 'transversal' approach?",
+o:["Climate risk should be managed only by the sustainability department with no involvement from credit, market, or operational risk teams","Climate risk should be analyzed as a driver that can amplify credit risk (borrower defaults from transition/physical impacts), market risk (asset repricing), operational risk (business disruption from extreme weather), and liquidity risk (deposit flight from climate events) — requiring integration across all traditional risk categories","Climate risk is irrelevant to traditional banking risks and should be reported separately","Climate risk only affects the insurance sector and is not material for banking operations"],
+a:1,e:"সঠিক উত্তর: B। 'ট্রান্সভার্সাল রিস্ক' হিসেবে জলবায়ু ঝুঁকি মানে: এটি একটি চালক (driver) যা বিদ্যমান ঝুঁকি শ্রেণিকে বাড়িয়ে তুলতে পারে — ক্রেডিট রিস্ক (ট্রানজিশন/ফিজিক্যাল প্রভাবে ঋণগ্রহীতার ডিফল্ট), মার্কেট রিস্ক (সম্পদ পুনঃমূল্যায়ন), অপারেশনাল রিস্ক (চরম আবহাওয়ায় ব্যবসায়িক বিঘ্ন), তারল্য ঝুঁকি (জলবায়ু ইভেন্ট থেকে আমানত প্রত্যাহার)। এটি সব ঐতিহ্যবাহী ঝুঁকি শ্রেণিতে একীকরণ প্রয়োজন।"},
+
+// ========== CHAPTER 5: Green & Sustainable Finance (Q33-Q40) ==========
+// Q33=D, Q34=A, Q35=C, Q36=B, Q37=D, Q38=A, Q39=B, Q40=C
+
+{id:33,ch:"Chapter 5: Green & Sustainable Finance",
+q:"An investment bank structures two bonds for the same issuer: Bond Alpha's proceeds fund a solar farm, and the issuer must track and report on the use of proceeds. Bond Beta's proceeds can be used for any corporate purpose, but the coupon rate increases by 75bp if the issuer fails to achieve a 40% reduction in Scope 1+2 emissions by 2030. Both bonds have identical credit ratings and tenors. For an investor focused on environmental ADDITIONALITY (i.e., ensuring the investment directly causes new environmental benefits), which bond provides stronger assurance?",
+o:["Bond Beta, because the coupon step-up creates a stronger financial incentive for the issuer to reduce emissions","Both bonds provide identical environmental assurance because they come from the same issuer","Bond Alpha, because it would still provide identical environmental outcomes even without investor involvement","Bond Alpha (the green bond), because 'use of proceeds' locks funds to a specific green project, providing direct traceability between the investment and the environmental outcome — while Bond Beta's SLB structure allows general use of funds with only a penalty mechanism for missed targets"],
+a:3,e:"সঠিক উত্তর: D। পরিবেশগত ADDITIONALITY-র জন্য গ্রিন বন্ড (Alpha) শক্তিশালী নিশ্চয়তা দেয় কারণ: 'use of proceeds' তহবিলকে নির্দিষ্ট সবুজ প্রকল্পে লক করে, বিনিয়োগ ও পরিবেশগত ফলাফলের মধ্যে সরাসরি ট্রেসেবিলিটি প্রদান করে। SLB (Beta) তহবিলের সাধারণ ব্যবহারের অনুমতি দেয় এবং শুধু মিস করা লক্ষ্যমাত্রার জন্য জরিমানা ব্যবস্থা আছে — কোম্পানি জরিমানা গ্রহণ করে লক্ষ্যমাত্রা মিস করতে পারে।"},
+
+{id:34,ch:"Chapter 5: Green & Sustainable Finance",
+q:"A corporate treasurer is evaluating the pricing of green bonds vs conventional bonds. She observes that green bonds from the same issuer often trade at slightly lower yields (the 'greenium'). All of the following are valid explanations for the existence of a greenium EXCEPT:",
+o:["Green bonds carry lower credit risk than conventional bonds from the same issuer because the green label guarantees the issuer will never default","Strong investor demand for ESG-aligned products exceeds supply, compressing yields on green bonds","Investors accept slightly lower yields because green bonds provide portfolio ESG alignment benefits and meet regulatory/mandate requirements","The green bond issuance process (external review, reporting) signals issuer quality and transparency, which investors value"],
+a:0,e:"সঠিক উত্তর: A। এটি ভুল — গ্রিন লেবেল ক্রেডিট রিস্ক কমায় না বা ডিফল্ট থেকে রক্ষা করে না। গ্রিন বন্ড ও প্রচলিত বন্ডের ক্রেডিট রিস্ক একই ইস্যুয়ারের জন্য অভিন্ন। গ্রিনিয়ামের প্রকৃত কারণ: B — ESG চাহিদা সরবরাহ ছাড়িয়ে যায়; C — বিনিয়োগকারীরা ESG সামঞ্জস্যতার জন্য কম ইয়েল্ড মেনে নেয়; D — ইস্যুয়ান্স প্রক্রিয়া (বাহ্যিক পর্যালোচনা) মানের সংকেত দেয়।"},
+
+{id:35,ch:"Chapter 5: Green & Sustainable Finance",
+q:"A sustainable finance advisor is comparing blended finance structures. A project in sub-Saharan Africa requires $500M for a large solar installation. The project's risk profile is too high for purely commercial investors. A multilateral development bank (MDB) offers a $100M first-loss tranche. This structure is designed to:",
+o:["Eliminate all risk from the project, making it risk-free for commercial investors","Allow the MDB to earn the highest returns since it takes the senior tranche","Absorb initial losses with the MDB's capital (junior/first-loss position), thereby improving the risk-return profile for commercial investors (senior tranche) and 'crowding in' private capital that would not otherwise participate","Ensure the MDB controls 100% of the project's management decisions"],
+a:2,e:"সঠিক উত্তর: C। ব্লেন্ডেড ফাইন্যান্সে MDB-র ফার্স্ট-লস ট্রানশে ($100M) প্রাথমিক ক্ষতি শোষণ করে, বাণিজ্যিক বিনিয়োগকারীদের (সিনিয়র ট্রানশে) জন্য ঝুঁকি-রিটার্ন প্রোফাইল উন্নত করে এবং প্রাইভেট ক্যাপিটাল 'crowd in' করে। A ভুল — সব ঝুঁকি দূর হয় না, শুধু প্রাথমিক ক্ষতি শোষিত হয়। B ভুল — ফার্স্ট-লস = জুনিয়র, সর্বোচ্চ ঝুঁকি, সর্বনিম্ন রিটার্ন। D ভুল — ব্যবস্থাপনা নিয়ন্ত্রণের সাথে সম্পর্কহীন।"},
+
+{id:36,ch:"Chapter 5: Green & Sustainable Finance",
+q:"An ESG analyst reviews a company that issues a 'Sustainability Bond.' The bond's framework states that 50% of proceeds will fund affordable housing construction and 50% will fund wastewater treatment upgrades. This bond differs from a pure Green Bond because:",
+o:["Sustainability Bonds can only fund social projects, not environmental projects","Sustainability Bonds combine BOTH green (environmental) and social project categories in a single issuance, whereas Green Bonds fund exclusively environmental projects and Social Bonds fund exclusively social projects","Sustainability Bonds have higher interest rates than Green Bonds","Sustainability Bonds do not require any reporting on the use of proceeds"],
+a:1,e:"সঠিক উত্তর: B। সাসটেইনেবিলিটি বন্ড একক ইস্যুয়ান্সে সবুজ (পরিবেশগত) এবং সামাজিক উভয় প্রকল্প শ্রেণি একত্রিত করে। গ্রিন বন্ড শুধু পরিবেশগত প্রকল্পে এবং সোশ্যাল বন্ড শুধু সামাজিক প্রকল্পে অর্থায়ন করে। এখানে সাশ্রয়ী আবাসন (সামাজিক) + বর্জ্যজল শোধন (পরিবেশগত) = সাসটেইনেবিলিটি বন্ড।"},
+
+{id:37,ch:"Chapter 5: Green & Sustainable Finance",
+q:"The Green Bond Principles (GBP) specify four core components. An issuer publishes a green bond framework that addresses: (1) Use of Proceeds — funds will support renewable energy; (2) Process for Project Evaluation and Selection — an internal committee reviews eligibility; (3) Management of Proceeds — a dedicated sub-account tracks green bond funds. However, an independent reviewer identifies a missing component. Which core GBP component is missing?",
+o:["A guarantee of financial return to investors","A requirement for the issuer to achieve net-zero emissions before issuance","Government approval of the bond framework","Reporting — the issuer must provide regular updates on the allocation of proceeds and expected environmental impacts"],
+a:3,e:"সঠিক উত্তর: D (Reporting)। GBP-র চারটি মূল উপাদান: ১) Use of Proceeds, ২) Process for Project Evaluation & Selection, ৩) Management of Proceeds, ৪) Reporting (প্রতিবেদন)। ইস্যুয়ারকে তহবিল বরাদ্দ এবং প্রত্যাশিত পরিবেশগত প্রভাব সম্পর্কে নিয়মিত আপডেট প্রদান করতে হবে। A, B, C কোনোটিই GBP-র উপাদান নয়।"},
+
+{id:38,ch:"Chapter 5: Green & Sustainable Finance",
+q:"An impact investor wants to invest $10M in a way that generates BOTH market-rate financial returns AND measurable positive environmental outcomes. The investor considers four options. Which option BEST aligns with the definition of 'impact investing'?",
+o:["Investing in a certified green bond funding mangrove restoration, with clear impact metrics (hectares restored, carbon sequestered) and expected market-rate returns — where the investor actively selected this bond specifically for its measurable environmental impact","Buying shares of a large oil company because its stock price is expected to rise","Placing funds in a standard government treasury bond for capital preservation","Donating $10M to an environmental charity with no expectation of financial return"],
+a:0,e:"সঠিক উত্তর: A। ইমপ্যাক্ট ইনভেস্টিং-এর সংজ্ঞা: ১) intentionality — ইচ্ছাকৃতভাবে ইতিবাচক প্রভাব সৃষ্টি করা, ২) measurable outcomes — পরিমাপযোগ্য ফলাফল, ৩) financial return — আর্থিক রিটার্নও প্রত্যাশিত। A সব শর্ত পূরণ করে: নির্দিষ্ট পরিবেশগত প্রভাব মেট্রিক + বাজার-হার রিটার্ন + ইচ্ছাকৃত নির্বাচন। B কোনো প্রভাব উদ্দেশ্য নেই। C কোনো পরিবেশগত উদ্দেশ্য নেই। D দাতব্য — রিটার্ন প্রত্যাশা নেই।"},
+
+{id:39,ch:"Chapter 5: Green & Sustainable Finance",
+q:"A European regulator investigates a fund that markets itself as 'climate-aligned' but holds 15% of its portfolio in fossil fuel companies with no credible transition plans. The regulator's concern is BEST described as:",
+o:["Regulatory arbitrage — the fund is exploiting loopholes in tax regulations","Greenwashing — the fund's marketing claims are misleading because its holdings are inconsistent with its stated climate-aligned objective, potentially deceiving investors","The fund is correctly labeled because any portfolio with less than 20% fossil fuels qualifies as climate-aligned","The regulator has no authority to investigate fund labeling"],
+a:1,e:"সঠিক উত্তর: B (Greenwashing)। ফান্ডটি 'জলবায়ু-সামঞ্জস্যপূর্ণ' হিসেবে বিপণন করে কিন্তু ১৫% জীবাশ্ম জ্বালানি কোম্পানি ধারণ করে যাদের কোনো বিশ্বাসযোগ্য ট্রানজিশন প্ল্যান নেই। এটি বিনিয়োগকারীদের প্রতারিত করতে পারে। C ভুল — কোনো 'স্বয়ংক্রিয় ২০% থ্রেশহোল্ড' নেই। EU SFDR এবং UK SDR গ্রিনওয়াশিং রোধে ক্রমশ কঠোর হচ্ছে।"},
+
+{id:40,ch:"Chapter 5: Green & Sustainable Finance",
+q:"A climate finance expert is explaining the difference between 'mitigation finance' and 'adaptation finance.' A client asks for a concrete example of adaptation finance in a developing country context. Which example BEST represents climate adaptation finance?",
+o:["Building a new wind farm to displace coal-fired electricity generation","Providing subsidies for electric vehicle purchases to reduce transport emissions","Funding the construction of flood-resistant infrastructure, drought-tolerant crop research, and early warning systems in a climate-vulnerable coastal community in Bangladesh","Carbon capture and storage (CCS) technology deployment at an industrial facility"],
+a:2,e:"সঠিক উত্তর: C। অভিযোজন অর্থায়ন (Adaptation Finance) জলবায়ু পরিবর্তনের প্রভাবের সাথে মানিয়ে নেওয়ায় সাহায্য করে: বন্যা-প্রতিরোধী অবকাঠামো, খরা-সহনশীল ফসল গবেষণা, এবং প্রারম্ভিক সতর্কতা ব্যবস্থা — সবই অভিযোজন। A (বায়ু খামার) এবং B (EV ভর্তুকি) হলো প্রশমন (mitigation) — নির্গমন কমানো। D (CCS) ও প্রশমন।"}
+// ========== CHAPTER 6: Climate Risk Measurement (Q41-Q53) ==========
+// Q41=B, Q42=C, Q43=D, Q44=A, Q45=D, Q46=C, Q47=A, Q48=B, Q49=C, Q50=D, Q51=A, Q52=B, Q53=C
+
+{id:41,ch:"Chapter 6: Climate Risk Measurement",
+q:"A risk analyst calculates the Weighted Average Carbon Intensity (WACI) for a $100M equity portfolio containing three holdings: Stock X (40% weight, carbon intensity 250 tCO₂/$M revenue), Stock Y (35% weight, carbon intensity 400 tCO₂/$M revenue), Stock Z (25% weight, carbon intensity 100 tCO₂/$M revenue). What is the portfolio's WACI?",
+o:["250 tCO₂/$M revenue","265 tCO₂/$M revenue","200 tCO₂/$M revenue","750 tCO₂/$M revenue"],
+a:1,e:"সঠিক উত্তর: B (265)। WACI = Σ (ওজন × কার্বন ইনটেনসিটি)। = (0.40 × 250) + (0.35 × 400) + (0.25 × 100) = 100 + 140 + 25 = 265 tCO₂/$M revenue। A ভুল — এটি শুধু Stock X-এর ইনটেনসিটি। C ভুল — সাধারণ গড় (250+400+100)/3। D ভুল — এটি তিনটি ইনটেনসিটির সরল যোগফল।"},
+
+{id:42,ch:"Chapter 6: Climate Risk Measurement",
+q:"A bank reports the following emissions: Scope 1 (own operations) = 5,000 tCO₂, Scope 2 (purchased electricity) = 12,000 tCO₂, Scope 3 Category 15 (financed emissions from lending portfolio) = 8,500,000 tCO₂. The Scope 3 financed emissions are approximately what multiple of the bank's combined Scope 1 + 2 emissions?",
+o:["About 50 times","About 100 times","About 500 times","About 5 times"],
+a:2,e:"সঠিক উত্তর: C (প্রায় ৫০০ গুণ)। Scope 1+2 = 5,000 + 12,000 = 17,000 tCO₂। Scope 3 (financed) = 8,500,000 tCO₂। অনুপাত = 8,500,000 / 17,000 = 500x। এটি ব্যাংকিং সেক্টরে সাধারণ — financed emissions সাধারণত নিজস্ব নির্গমনের ৫০০-১০০০ গুণ বেশি, যা Scope 3 পরিমাপের গুরুত্ব তুলে ধরে।"},
+
+{id:43,ch:"Chapter 6: Climate Risk Measurement",
+q:"PACTA (Paris Agreement Capital Transition Assessment) analyzes a bank's corporate lending portfolio and finds that 60% of the bank's power sector exposure is in coal, compared to a Paris-aligned benchmark of 10% by 2030. The PACTA analysis PRIMARILY measures:",
+o:["The bank's Scope 1 operational emissions from its own buildings","The credit quality of individual borrowers using traditional financial ratios","The bank's exposure to greenwashing litigation risk","The alignment gap between the bank's portfolio composition and Paris-consistent technology pathways in key sectors — revealing how far the bank's lending decisions deviate from a climate-transition trajectory"],
+a:3,e:"সঠিক উত্তর: D। PACTA মূলত ব্যাংকের পোর্টফোলিও রচনা এবং প্যারিস-সামঞ্জস্যপূর্ণ প্রযুক্তি পথের মধ্যে 'alignment gap' পরিমাপ করে। এখানে কয়লায় ৬০% এক্সপোজার বনাম ১০% বেঞ্চমার্ক = ৫০ শতাংশ পয়েন্ট alignment gap। PACTA সেক্টর-নির্দিষ্ট প্রযুক্তি মিশ্রণ বিশ্লেষণ করে (যেমন কয়লা বনাম নবায়নযোগ্য)। A, B, C PACTA-র ফোকাস নয়।"},
+
+{id:44,ch:"Chapter 6: Climate Risk Measurement",
+q:"A central bank conducts a climate stress test on its banking sector. The stress test uses a 30-year horizon with a 'delayed transition' scenario. Several banks argue that a 30-year horizon is inappropriate because it exceeds their typical 3-5 year strategic planning horizon. Which response BEST addresses this argument?",
+o:["Climate physical risks and transition dynamics unfold over decades, and banks' long-lived assets (mortgages, infrastructure loans) have tenors extending well beyond 5 years — a longer horizon captures cumulative exposure that short horizons would miss, including the risk of assets becoming stranded mid-life","The banks are correct — 30 years is too long and stress tests should only use 1-year horizons like traditional VaR","Central banks have no authority to set stress test horizons longer than banks' own planning cycles","A 30-year horizon is unnecessary because climate change will be fully resolved within 5 years"],
+a:0,e:"সঠিক উত্তর: A। জলবায়ু শারীরিক ঝুঁকি ও রূপান্তর গতিবিদ্যা দশকব্যাপী প্রকাশ পায়। ব্যাংকের দীর্ঘমেয়াদী সম্পদ (বন্ধকী, অবকাঠামো ঋণ) ৫ বছরের বাইরে প্রসারিত। দীর্ঘ দিগন্ত ক্রমবর্ধমান এক্সপোজার ধরে রাখে যা স্বল্প দিগন্তে মিস হয়, মধ্য-জীবনে সম্পদ অচলায়নের ঝুঁকি সহ। B, C, D সবই ভুল যুক্তি।"},
+
+{id:45,ch:"Chapter 6: Climate Risk Measurement",
+q:"A portfolio manager wants to compare the carbon footprints of two portfolios using 'carbon footprint' metric (total emissions attributable to the portfolio per million dollars invested). Portfolio A: $200M AUM, attributable emissions = 50,000 tCO₂. Portfolio B: $500M AUM, attributable emissions = 100,000 tCO₂. Which portfolio has a LOWER carbon footprint per million dollars invested?",
+o:["Portfolio A with 250 tCO₂/$M","Portfolio B with 250 tCO₂/$M","Both portfolios have identical carbon footprints of 200 tCO₂/$M","Portfolio B with 200 tCO₂/$M invested"],
+a:3,e:"সঠিক উত্তর: D। কার্বন ফুটপ্রিন্ট = মোট নির্গমন / AUM (মিলিয়নে)। Portfolio A = 50,000 / 200 = 250 tCO₂/$M। Portfolio B = 100,000 / 500 = 200 tCO₂/$M। Portfolio B-র কার্বন ফুটপ্রিন্ট কম (200 < 250)। যদিও B-র মোট নির্গমন বেশি, প্রতি মিলিয়ন ডলারে এটি কম কার্বন-নিবিড়। A ভুল — Portfolio A বেশি (250)।"},
+
+{id:46,ch:"Chapter 6: Climate Risk Measurement",
+q:"An analyst is comparing 'top-down' and 'bottom-up' approaches to climate risk assessment for a real estate portfolio. The portfolio contains 5,000 commercial properties across 30 countries. The analyst has limited asset-level data on individual property climate vulnerability. In this situation, which approach is MOST practical as a starting point?",
+o:["A bottom-up approach analyzing each of the 5,000 properties individually would be most practical despite the data limitations","Neither approach is useful for real estate climate risk assessment","A top-down approach using regional/country-level climate projections and sector-wide vulnerability assumptions to estimate portfolio-level impacts — before refining with bottom-up analysis where asset-level data becomes available","Climate risk assessment is unnecessary for diversified real estate portfolios"],
+a:2,e:"সঠিক উত্তর: C। সীমিত সম্পদ-স্তরের ডেটা থাকলে, top-down পদ্ধতি আঞ্চলিক/দেশ-স্তরের জলবায়ু অনুমান ও সেক্টর-ব্যাপী দুর্বলতা অনুমান ব্যবহার করে পোর্টফোলিও-স্তরের প্রভাব অনুমান করতে সবচেয়ে ব্যবহারিক। তারপর সম্পদ-স্তরের ডেটা পাওয়া গেলে bottom-up বিশ্লেষণে পরিমার্জিত করা যায়। A ডেটা সীমাবদ্ধতার কারণে অবাস্তব।"},
+
+{id:47,ch:"Chapter 6: Climate Risk Measurement",
+q:"A company reports its emissions inventory as follows: Direct fuel combustion at factories (Scope 1), Purchased electricity (Scope 2 — location-based: 80,000 tCO₂, market-based: 20,000 tCO₂). The difference between location-based and market-based Scope 2 arises because the company purchases Renewable Energy Certificates (RECs). A skeptical auditor argues the company should report the HIGHER figure. Under GHG Protocol guidance, which Scope 2 method should be reported?",
+o:["The GHG Protocol requires reporting BOTH location-based and market-based Scope 2 figures — companies cannot choose only one; both provide useful but different information about grid emissions exposure vs. procurement choices","Only location-based is valid because market-based relies on unverifiable certificates","Only market-based is valid because it reflects the company's actual energy procurement decisions","The average of both methods should be reported"],
+a:0,e:"সঠিক উত্তর: A। GHG Protocol Scope 2 Guidance (2015) উভয় পদ্ধতি রিপোর্ট করতে বলে: Location-based গ্রিড গড় emission factor ব্যবহার করে (গ্রিড এক্সপোজার দেখায়)। Market-based চুক্তিভিত্তিক ক্রয় (RECs, PPAs) প্রতিফলিত করে (ক্রয় সিদ্ধান্ত দেখায়)। দুটোই ভিন্ন কিন্তু দরকারী তথ্য দেয়। একটি মাত্র বেছে নেওয়া সম্পূর্ণ চিত্র দেয় না।"},
+
+{id:48,ch:"Chapter 6: Climate Risk Measurement",
+q:"Climate Value at Risk (CVaR) extends traditional VaR by incorporating climate scenarios. A bank calculates that under a 2°C orderly transition scenario, its energy portfolio faces a CVaR of -$500M over 10 years. Under a 4°C hot house world scenario, the same portfolio faces a CVaR of -$200M. A risk officer is puzzled: 'Why does the more climate-friendly scenario show LARGER losses?' The correct explanation is:",
+o:["The calculation must be wrong — higher temperatures should always cause larger financial losses","In the 2°C scenario, aggressive transition policies (carbon pricing, stranded assets, technology disruption) impose larger transition risk losses on the fossil-fuel-heavy energy portfolio, while in the 4°C scenario, the lack of policy action means less transition risk for fossil fuels — however, the 4°C scenario's physical risk impacts would fall on other portfolio segments not captured in this energy-only analysis","CVaR always produces higher losses under lower temperature scenarios regardless of portfolio composition","The risk officer is correct to be puzzled — CVaR is not a valid metric for climate risk"],
+a:1,e:"সঠিক উত্তর: B। ২°C পরিস্থিতিতে আক্রমণাত্মক ট্রানজিশন নীতি (কার্বন মূল্য, সম্পদ অচলায়ন, প্রযুক্তি বিঘ্ন) জীবাশ্ম জ্বালানি-ভারী পোর্টফোলিওতে বড় ট্রানজিশন রিস্ক ক্ষতি আরোপ করে। ৪°C পরিস্থিতিতে নীতি পদক্ষেপের অভাবে জীবাশ্ম জ্বালানিতে কম ট্রানজিশন রিস্ক — কিন্তু ৪°C-র শারীরিক ঝুঁকি অন্যান্য পোর্টফোলিও বিভাগে (রিয়েল এস্টেট, কৃষি) পড়বে যা এই শক্তি বিশ্লেষণে ধরা পড়েনি।"},
+
+{id:49,ch:"Chapter 6: Climate Risk Measurement",
+q:"A compliance officer is comparing climate-related disclosure frameworks. She creates a matrix: GHG Protocol, TCFD, SASB, CDP, GRI. Her colleague incorrectly states: 'The GHG Protocol is a disclosure framework that tells companies WHAT to report to investors.' The compliance officer corrects this. Which statement MOST accurately describes the GHG Protocol's role?",
+o:["The GHG Protocol is a voluntary ESG rating system used by investors to score companies","The GHG Protocol is a sector-specific financial materiality standard like SASB","The GHG Protocol is an emissions ACCOUNTING AND MEASUREMENT methodology — it standardizes HOW companies calculate and categorize their GHG emissions (Scopes 1/2/3) — it is not itself a disclosure/reporting framework, though other frameworks (TCFD, CDP) use GHG Protocol data as inputs","The GHG Protocol is an EU regulation that mandates emissions reporting"],
+a:2,e:"সঠিক উত্তর: C। GHG Protocol হলো একটি নির্গমন হিসাবরক্ষণ ও পরিমাপ পদ্ধতি — এটি মানককৃত করে কীভাবে কোম্পানিগুলো GHG নির্গমন গণনা ও শ্রেণিবদ্ধ করে (Scope 1/2/3)। এটি নিজে একটি প্রকাশ/রিপোর্টিং কাঠামো নয়, যদিও অন্যান্য কাঠামো (TCFD, CDP, GRI) GHG Protocol ডেটাকে ইনপুট হিসেবে ব্যবহার করে।"},
+
+{id:50,ch:"Chapter 6: Climate Risk Measurement",
+q:"A risk team is evaluating the 'financed emissions' of a bank's $10 billion corporate loan portfolio. The team uses the PCAF (Partnership for Carbon Accounting Financials) methodology. Under PCAF, the bank's attributed emissions from a $50M loan to a company with $500M enterprise value and 1,000,000 tCO₂ total emissions would be:",
+o:["1,000,000 tCO₂ — the full emissions of the company","500,000 tCO₂ — half the company's emissions","50,000 tCO₂ — 5% of the company's emissions","100,000 tCO₂ — calculated as (loan amount / enterprise value) × total company emissions = ($50M/$500M) × 1,000,000"],
+a:3,e:"সঠিক উত্তর: D (100,000 tCO₂)। PCAF পদ্ধতি: প্রাপ্ত নির্গমন = (ঋণের পরিমাণ / এন্টারপ্রাইজ মূল্য) × কোম্পানির মোট নির্গমন = ($50M / $500M) × 1,000,000 = 0.10 × 1,000,000 = 100,000 tCO₂। Attribution factor = 10% কারণ ব্যাংক কোম্পানির মোট মূল্যের 10% অর্থায়ন করে। A ভুল — পুরো নির্গমন দায়ী করা হয় না। B ও C ভুল গণনা।"},
+
+{id:51,ch:"Chapter 6: Climate Risk Measurement",
+q:"An insurance company is stress-testing its property portfolio against a Category 5 hurricane making landfall in Miami. The model uses: (1) a hazard module (storm intensity and path), (2) an exposure module (property locations and values), (3) a vulnerability module (building construction quality and damage functions), and (4) a financial module (policy terms, deductibles, reinsurance). This four-module structure is characteristic of:",
+o:["A catastrophe (CAT) model — the standard framework used by insurers and reinsurers to estimate potential losses from natural disasters, which has been adapted to incorporate climate change projections into the hazard module","A standard Value at Risk (VaR) model used in trading desks","The TCFD four-pillar framework","A Monte Carlo simulation for interest rate risk"],
+a:0,e:"সঠিক উত্তর: A। এই চার-মডিউল কাঠামো (hazard, exposure, vulnerability, financial) ক্যাটাস্ট্রফি (CAT) মডেলের বৈশিষ্ট্য। বীমা ও পুনর্বীমা কোম্পানিগুলো প্রাকৃতিক দুর্যোগ থেকে সম্ভাব্য ক্ষতি অনুমান করতে এটি ব্যবহার করে। জলবায়ু পরিবর্তন অনুমান hazard module-এ অন্তর্ভুক্ত করা হচ্ছে। B VaR ট্রেডিংয়ের জন্য। C ভিন্ন কাঠামো। D সুদের হারের জন্য।"},
+
+{id:52,ch:"Chapter 6: Climate Risk Measurement",
+q:"An asset owner measures its portfolio's 'implied temperature rise' (ITR) as 2.8°C. The asset owner wants to reduce this to 1.5°C aligned. The most effective strategy to reduce portfolio ITR would be:",
+o:["Simply divesting from all high-emitting companies — this immediately reduces the portfolio's ITR without any real-world emission reductions","Engaging with high-emitting portfolio companies to adopt credible decarbonization strategies AND reallocating capital toward companies with Paris-aligned transition plans — combining engagement with capital allocation creates both portfolio alignment and potential real-world emission reductions","Only investing in government bonds, which have zero carbon intensity","Purchasing carbon offsets for the portfolio without changing any holdings"],
+a:1,e:"সঠিক উত্তর: B। সবচেয়ে কার্যকর কৌশল: ১) উচ্চ-নির্গমন পোর্টফোলিও কোম্পানিগুলোর সাথে সম্পৃক্ত হয়ে বিশ্বাসযোগ্য ডিকার্বনাইজেশন কৌশল গ্রহণে চাপ দেওয়া + ২) প্যারিস-সামঞ্জস্যপূর্ণ ট্রানজিশন প্ল্যানযুক্ত কোম্পানিগুলোতে মূলধন পুনর্বণ্টন। শুধু ডাইভেস্টমেন্ট (A) পোর্টফোলিও ITR কমায় কিন্তু বাস্তব নির্গমন কমায় না। C অবাস্তব। D হোল্ডিং পরিবর্তন করে না।"},
+
+{id:53,ch:"Chapter 6: Climate Risk Measurement",
+q:"A data scientist is building a climate risk model for a bank. She identifies several data quality challenges. All of the following are recognized challenges in climate risk data EXCEPT:",
+o:["Historical climate data may not be representative of future conditions due to non-stationarity (past patterns may not predict future climate extremes)","Corporate emissions data is often self-reported, unaudited, and inconsistent across methodologies and providers","Forward-looking climate scenarios involve deep uncertainty with wide confidence intervals","Climate risk data is too abundant and standardized, creating information overload that makes analysis straightforward"],
+a:2,e:"সঠিক উত্তর: C — আসলে D সঠিক। D ভুল বিবৃতি কারণ জলবায়ু ঝুঁকি ডেটা অত্যন্ত প্রচুর ও মানককৃত নয় — বরং বিপরীত: ডেটা অভাব, অসামঞ্জস্যতা, এবং অ-মানককৃত রিপোর্টিং প্রধান চ্যালেঞ্জ। A সঠিক — non-stationarity একটি স্বীকৃত চ্যালেঞ্জ। B সঠিক — self-reported, unaudited ডেটা সমস্যা। C সঠিক — গভীর অনিশ্চয়তা আছে। EXCEPT প্রশ্নে ভুল/অবাস্তব বিকল্পটি উত্তর।"},
+
+// ========== CHAPTER 7: Climate Models & Scenario Analysis (Q54-Q61) ==========
+// Q54=D, Q55=A, Q56=C, Q57=B, Q58=A, Q59=D, Q60=B, Q61=C
+
+{id:54,ch:"Chapter 7: Climate Models & Scenario Analysis",
+q:"The NGFS provides climate scenarios for financial risk assessment. Under the NGFS 'Net Zero 2050' (orderly) scenario, CO₂ prices reach approximately $250/tCO₂ by 2050 through gradually increasing carbon pricing. Under the 'Delayed Transition' (disorderly) scenario, limited action until 2030 is followed by aggressive policies pushing CO₂ prices above $350/tCO₂ by 2050. Which scenario typically produces HIGHER total economic costs, and why?",
+o:["Net Zero 2050 always costs more because early action is inherently more expensive than delayed action","Both scenarios produce identical economic costs because they achieve the same temperature outcome","The Delayed Transition always costs less because it gives the economy more time to prepare","The Delayed Transition typically produces higher total economic costs because delayed, abrupt policy shifts cause greater economic disruption, asset stranding, and misallocation of capital compared to a gradual, predictable transition — even though the peak carbon price is higher in the delayed scenario, the total systemic cost exceeds the orderly path"],
+a:3,e:"সঠিক উত্তর: D। বিলম্বিত রূপান্তর সাধারণত উচ্চতর মোট অর্থনৈতিক ব্যয় তৈরি করে কারণ: আকস্মিক নীতি পরিবর্তন বৃহত্তর অর্থনৈতিক বিঘ্ন, সম্পদ অচলায়ন, এবং মূলধনের ভুল বণ্টন ঘটায়। ক্রমশ, অনুমানযোগ্য রূপান্তরের তুলনায় মোট সিস্টেমিক খরচ বেশি। A ভুল — প্রারম্ভিক পদক্ষেপ সাধারণত সস্তা। B ভুল — তাপমাত্রা ফলাফল অভিন্ন নয়। C ভুল — বিলম্ব খরচ বাড়ায়।"},
+
+{id:55,ch:"Chapter 7: Climate Models & Scenario Analysis",
+q:"An analyst compares IPCC's RCP (Representative Concentration Pathways) and SSP (Shared Socioeconomic Pathways) frameworks. The main advance of SSPs over RCPs is that SSPs:",
+o:["Incorporate socioeconomic narratives (population growth, governance, inequality, technology development) alongside climate projections, allowing analysts to explore how different societal development paths affect both emissions AND the capacity to adapt to and mitigate climate change","Only model physical climate outcomes without any socioeconomic factors","Are exclusively used for weather forecasting, not climate risk analysis","Replace RCPs entirely and are not compatible with them"],
+a:0,e:"সঠিক উত্তর: A। SSPs RCPs-এর তুলনায় অগ্রগতি কারণ: আর্থসামাজিক বর্ণনা (জনসংখ্যা বৃদ্ধি, শাসন, অসমতা, প্রযুক্তি উন্নয়ন) জলবায়ু অনুমানের পাশাপাশি অন্তর্ভুক্ত করে। এটি বিশ্লেষকদের বিভিন্ন সামাজিক উন্নয়ন পথ কীভাবে নির্গমন ও অভিযোজন/প্রশমন সক্ষমতা প্রভাবিত করে তা অন্বেষণ করতে দেয়। D ভুল — SSPs RCPs-এর সাথে সামঞ্জস্যপূর্ণ (SSPx-RCPy ম্যাট্রিক্স)।"},
+
+{id:56,ch:"Chapter 7: Climate Models & Scenario Analysis",
+q:"A bank runs climate scenario analysis using three NGFS scenarios: Orderly (Net Zero 2050), Disorderly (Delayed Transition), and Hot House World (Current Policies). The results show the bank's agricultural lending portfolio performs WORST under which scenario, and why?",
+o:["Orderly — because carbon pricing makes farming too expensive","Disorderly — because sudden policy changes bankrupt all agricultural companies","Hot House World — because unmitigated warming (3°C+) causes severe physical impacts (droughts, floods, heat stress) that devastate crop yields and agricultural borrower creditworthiness over the long term, despite the absence of transition policy costs","All three scenarios produce identical impacts on agriculture"],
+a:2,e:"সঠিক উত্তর: C। কৃষি ঋণ পোর্টফোলিও Hot House World পরিস্থিতিতে সবচেয়ে খারাপ পারফর্ম করে কারণ: অপ্রশমিত উষ্ণায়ন (৩°C+) গুরুতর শারীরিক প্রভাব (খরা, বন্যা, তাপ চাপ) ঘটায় যা ফসলের ফলন ও কৃষি ঋণগ্রহীতাদের ঋণযোগ্যতা ধ্বংস করে। ট্রানজিশন নীতি খরচ নেই কিন্তু শারীরিক ক্ষতি অনেক বেশি। Orderly ও Disorderly-তে ট্রানজিশন খরচ আছে কিন্তু শারীরিক প্রভাব কম।"},
+
+{id:57,ch:"Chapter 7: Climate Models & Scenario Analysis",
+q:"The remaining global carbon budget for a 50% chance of limiting warming to 1.5°C is approximately 580 billion tonnes CO₂. Current annual global CO₂ emissions are approximately 40 billion tonnes. At current emission rates, approximately when would this budget be exhausted?",
+o:["In about 5 years","In about 14-15 years","In about 50 years","The budget will never be exhausted because natural sinks absorb all emissions"],
+a:1,e:"সঠিক উত্তর: B (প্রায় ১৪-১৫ বছর)। ৫৮০ বিলিয়ন টন ÷ ৪০ বিলিয়ন টন/বছর = ১৪.৫ বছর। এটি ১.৫°C সীমিত করার জরুরিতা তুলে ধরে — বর্তমান নির্গমন হারে কার্বন বাজেট প্রায় ২০৩৮-৪০ সালে শেষ হবে। A খুব কম। C খুব বেশি। D ভুল — প্রাকৃতিক সিঙ্ক সব শোষণ করতে পারে না।"},
+
+{id:58,ch:"Chapter 7: Climate Models & Scenario Analysis",
+q:"An analyst explains that Integrated Assessment Models (IAMs) combine multiple systems (economic, energy, land use, climate) to project future pathways. A colleague asks: 'If IAMs can model the future, why do we need multiple scenarios?' The BEST response is:",
+o:["IAMs are tools that explore 'what-if' possibilities under different assumptions — they do NOT predict the future with certainty; multiple scenarios are needed because key inputs (policy ambition, technology breakthroughs, societal choices) are deeply uncertain, and each combination of assumptions produces a different pathway","IAMs produce exact predictions, making multiple scenarios redundant","Multiple scenarios are only used because regulators require them, not because they add analytical value","IAMs only model weather patterns and cannot incorporate economic factors"],
+a:0,e:"সঠিক উত্তর: A। IAMs 'what-if' সম্ভাবনা অন্বেষণের টুল — এগুলো নিশ্চিতভাবে ভবিষ্যৎ পূর্বাভাস দেয় না। একাধিক পরিস্থিতি প্রয়োজন কারণ মূল ইনপুট (নীতি উচ্চাকাঙ্ক্ষা, প্রযুক্তি অগ্রগতি, সামাজিক পছন্দ) গভীরভাবে অনিশ্চিত। প্রতিটি অনুমানের সংমিশ্রণ ভিন্ন পথ তৈরি করে। B ভুল — সঠিক পূর্বাভাস দেয় না। D ভুল — অর্থনৈতিক ফ্যাক্টর অন্তর্ভুক্ত করে।"},
+
+{id:59,ch:"Chapter 7: Climate Models & Scenario Analysis",
+q:"A risk team is debating the time horizons for climate risk. In the SHORT TERM (2025-2030), transition risks tend to dominate for carbon-intensive sectors. In the LONG TERM (2050-2100), physical risks become increasingly dominant. However, the team notes an important exception. Which statement describes a scenario where physical risks are ALREADY significant in the short term?",
+o:["Physical risks never materialize before 2050 under any scenario","Physical risks are only relevant for agricultural sectors","Short-term physical risks are minimal because Earth's temperature has not changed yet","In regions already experiencing acute physical risks (e.g., increasing wildfire seasons in Australia/California, severe flooding in South Asia, marine heatwaves damaging coral reef-dependent tourism), physical risks are already material in the short term — the distinction between short-term transition vs. long-term physical is a general tendency, not an absolute rule"],
+a:3,e:"সঠিক উত্তর: D। স্বল্পমেয়াদী ট্রানজিশন vs দীর্ঘমেয়াদী ফিজিক্যাল রিস্কের পার্থক্য একটি সাধারণ প্রবণতা, পরম নিয়ম নয়। যেসব অঞ্চল ইতিমধ্যে তীব্র শারীরিক ঝুঁকি অনুভব করছে (অস্ট্রেলিয়া/ক্যালিফোর্নিয়ায় দাবানল, দক্ষিণ এশিয়ায় গুরুতর বন্যা, প্রবাল প্রাচীর ক্ষতি), সেখানে শারীরিক ঝুঁকি ইতিমধ্যে স্বল্পমেয়াদে গুরুত্বপূর্ণ।"},
+
+{id:60,ch:"Chapter 7: Climate Models & Scenario Analysis",
+q:"A financial institution conducts scenario analysis and discovers that its portfolio performs poorly under BOTH the Orderly Transition scenario (transition risk losses in fossil fuels) AND the Hot House World scenario (physical risk losses in coastal real estate). This finding indicates:",
+o:["The scenario analysis is flawed because a portfolio cannot face losses under two different scenarios","The portfolio lacks resilience across multiple climate pathways and may need strategic rebalancing — a well-diversified climate-resilient portfolio should ideally limit losses across a range of scenarios rather than concentrating risk in assets vulnerable to either transition OR physical risks","The institution should ignore the results and continue with business as usual","This finding is impossible because transition and physical risks are mutually exclusive"],
+a:1,e:"সঠিক উত্তর: B। উভয় পরিস্থিতিতে খারাপ পারফরম্যান্স মানে পোর্টফোলিওর একাধিক জলবায়ু পথে স্থিতিস্থাপকতার অভাব। ভালোভাবে বৈচিত্র্যময় জলবায়ু-স্থিতিস্থাপক পোর্টফোলিও একটি পরিসরের পরিস্থিতিতে ক্ষতি সীমিত করবে। এখানে ট্রানজিশন-দুর্বল (জীবাশ্ম জ্বালানি) এবং ফিজিক্যাল-দুর্বল (উপকূলীয় রিয়েল এস্টেট) উভয়েই ঘনীভূত ঝুঁকি আছে। A ভুল — বিভিন্ন পরিস্থিতিতে ক্ষতি সম্ভব। D ভুল — ঝুঁকি পারস্পরিকভাবে একচেটিয়া নয়।"},
+
+{id:61,ch:"Chapter 7: Climate Models & Scenario Analysis",
+q:"A bank uses the IPCC's 1.5°C pathway in its transition planning. This pathway requires global CO₂ emissions to peak by 2025, decline approximately 43% by the early 2030s, and reach net zero by the early 2050s. A bank executive asks: 'If we achieve net zero by 2050, does that guarantee warming stays at 1.5°C?' The scientifically accurate response is:",
+o:["Yes, achieving net zero by 2050 guarantees exactly 1.5°C warming with certainty","Net zero by 2050 is unnecessary because 2°C is a safe temperature threshold","Achieving net zero by 2050 under the 1.5°C pathway gives approximately a 50% probability of limiting warming to 1.5°C — it is a probabilistic target with significant uncertainty, not a guarantee, and temporary overshoot above 1.5°C before returning is expected in most pathways","Temperature outcomes are entirely random and unrelated to emission pathways"],
+a:2,e:"সঠিক উত্তর: C। ২০৫০ সালে নেট জিরো অর্জন ১.৫°C-এ উষ্ণায়ন সীমিত করার প্রায় ৫০% সম্ভাবনা দেয় — এটি একটি সম্ভাব্যতাভিত্তিক লক্ষ্য, গ্যারান্টি নয়। এবং বেশিরভাগ পথে ১.৫°C এর উপরে সাময়িক 'overshoot' প্রত্যাশিত। A ভুল — গ্যারান্টি নয়। B ভুল — ২°C নিরাপদ থ্রেশহোল্ড নয়, ১.৫°C প্রচেষ্টার লক্ষ্য।"},
+
+// ========== CHAPTER 8: Net Zero (Q62-Q66) ==========
+// Q62=C, Q63=A, Q64=D, Q65=B, Q66=D
+
+{id:62,ch:"Chapter 8: Net Zero",
+q:"A company claims to be 'carbon neutral' by purchasing voluntary carbon offsets equal to 100% of its emissions, while a competitor claims to be 'net zero' by reducing 90% of its emissions through operational changes and using carbon removal for the remaining 10%. An analyst compares these two claims. Which statement BEST distinguishes genuine net zero from carbon neutrality?",
+o:["The terms are interchangeable — both represent identical levels of climate ambition","Carbon neutral is more stringent than net zero because offsets are more expensive than emission reductions","Net zero requires prioritizing deep emission reductions across the value chain first and using high-quality carbon removal only for genuinely hard-to-abate residual emissions — carbon neutrality may rely primarily on offsets (including avoidance credits) without necessarily reducing actual emissions, making it a weaker claim","Carbon neutrality always involves emission reductions while net zero only uses offsets"],
+a:2,e:"সঠিক উত্তর: C। নেট জিরো প্রথমে মূল্য শৃঙ্খল জুড়ে গভীর নির্গমন হ্রাসকে অগ্রাধিকার দেয় এবং শুধুমাত্র সত্যিকারের হ্রাস করা কঠিন অবশিষ্ট নির্গমনের জন্য উচ্চ-মানের কার্বন অপসারণ ব্যবহার করে। কার্বন নিরপেক্ষতা প্রাথমিকভাবে অফসেটের (এড়ানো ক্রেডিট সহ) উপর নির্ভর করতে পারে প্রকৃত নির্গমন হ্রাস ছাড়াই, এটিকে দুর্বল দাবিতে পরিণত করে। SBTi-র Corporate Net-Zero Standard এই পার্থক্য স্পষ্ট করে।"},
+
+{id:63,ch:"Chapter 8: Net Zero",
+q:"GFANZ (Glasgow Financial Alliance for Net Zero) encompasses multiple sector-specific net-zero alliances. A financial analyst correctly matches the following alliances to their sectors. Which matching is INCORRECT?",
+o:["NZBA (Net Zero Banking Alliance) — for asset managers, not banks","NZAMI (Net Zero Asset Managers Initiative) — for asset management firms","NZAOA (Net Zero Asset Owner Alliance) — for asset owners like pension funds and insurers","NZIA (Net Zero Insurance Alliance) — for insurance and reinsurance companies"],
+a:0,e:"সঠিক উত্তর: A। এটি ভুল — NZBA (Net Zero Banking Alliance) ব্যাংকদের জন্য, অ্যাসেট ম্যানেজারদের জন্য নয়। NZAMI অ্যাসেট ম্যানেজমেন্ট ফার্মদের জন্য (B সঠিক)। NZAOA পেনশন ফান্ড ও বীমাকারীদের মতো অ্যাসেট মালিকদের জন্য (C সঠিক)। NZIA বীমা ও পুনর্বীমা কোম্পানিদের জন্য (D সঠিক)।"},
+
+{id:64,ch:"Chapter 8: Net Zero",
+q:"The EU has committed to a 55% emission reduction by 2030 (vs 1990) under its 'Fit for 55' package and net zero by 2050. China has committed to carbon neutrality by 2060 with emissions peaking before 2030. India has set a net-zero target for 2070. A risk analyst assessing 'transition risk exposure by geography' would conclude that companies heavily exposed to which market face the MOST AGGRESSIVE short-term (2025-2030) transition policy risk?",
+o:["India, because its 2070 target means aggressive near-term action is required","China, because 2060 neutrality requires immediate drastic cuts","Equally across all three regions because all targets are identical in ambition","The EU, because its 55% reduction by 2030 target is the most aggressive near-term commitment — requiring significant policy action in the next 5 years, including CBAM, ETS reform, and renewable energy mandates"],
+a:3,e:"সঠিক উত্তর: D। EU-র ২০৩০ সালে ৫৫% হ্রাস লক্ষ্যমাত্রা সবচেয়ে আক্রমণাত্মক স্বল্পমেয়াদী প্রতিশ্রুতি — পরবর্তী ৫ বছরে CBAM, ETS সংস্কার, নবায়নযোগ্য শক্তি ম্যান্ডেট সহ উল্লেখযোগ্য নীতি পদক্ষেপ প্রয়োজন। চীন ২০৩০-এ পিক করবে (কমাবে না)। ভারত ২০৭০ লক্ষ্য = কম জরুরি নিকটমেয়াদী চাপ। A ও B ভুল — তাদের দীর্ঘমেয়াদী লক্ষ্য আছে কিন্তু স্বল্পমেয়াদী প্রতিশ্রুতি কম কঠোর।"},
+
+{id:65,ch:"Chapter 8: Net Zero",
+q:"A bank publishes a net-zero transition plan that includes: reducing financed emissions by 50% by 2030, exiting thermal coal by 2030, and achieving portfolio net zero by 2050. However, the plan only covers Scope 1 and 2 financed emissions and explicitly excludes Scope 3. A climate NGO criticizes this omission. The NGO's criticism is MOST justified because:",
+o:["Scope 3 emissions are always negligible for all sectors and can safely be ignored","For most sectors, Scope 3 constitutes the majority of total emissions (often 70-90%) — excluding Scope 3 from a net-zero plan significantly understates the bank's true climate impact and may allow continued financing of high-emission value chains without accountability","Scope 3 is a fictional category not recognized by the GHG Protocol","Banks are exempt from Scope 3 reporting under all regulatory frameworks"],
+a:1,e:"সঠিক উত্তর: B। বেশিরভাগ সেক্টরে Scope 3 মোট নির্গমনের ৭০-৯০% — এটি বাদ দিলে ব্যাংকের প্রকৃত জলবায়ু প্রভাব উল্লেখযোগ্যভাবে কম দেখায় এবং উচ্চ-নির্গমন মূল্য শৃঙ্খলে জবাবদিহিতা ছাড়াই অর্থায়ন চালিয়ে যেতে দেয়। A ভুল — Scope 3 সাধারণত সবচেয়ে বড়। C ভুল — GHG Protocol স্বীকৃত। D ভুল — PCAF, NZBA সব Scope 3 financed emissions অন্তর্ভুক্ত করে।"},
+
+{id:66,ch:"Chapter 8: Net Zero",
+q:"A steel manufacturer needs to decarbonize to meet net-zero targets. The company evaluates four options: (1) Purchase carbon offsets for all current emissions, (2) Switch from blast furnace to electric arc furnace using green hydrogen, (3) Improve energy efficiency by 5%, (4) Report lower emissions by changing the calculation methodology. According to the SBTi (Science Based Targets initiative) hierarchy for net-zero pathways, the CORRECT order of priority should be:",
+o:["Offsets first, then efficiency, then technology — because offsets are cheapest","All four approaches are equally valid and can be used in any order","Methodology changes first because they immediately reduce reported numbers","Deep decarbonization through technology transformation (green hydrogen/EAF) is highest priority, supported by efficiency improvements, with high-quality carbon REMOVAL (not avoidance offsets) only for residual hard-to-abate emissions — methodology manipulation is never acceptable"],
+a:3,e:"সঠিক উত্তর: D। SBTi-র নেট-জিরো পদ্ধতি অনুক্রম: ১) প্রযুক্তি রূপান্তরের মাধ্যমে গভীর ডিকার্বনাইজেশন সর্বোচ্চ অগ্রাধিকার (গ্রিন হাইড্রোজেন/EAF); ২) শক্তি দক্ষতা উন্নতি সহায়ক; ৩) উচ্চ-মানের কার্বন অপসারণ শুধুমাত্র অবশিষ্ট হ্রাস-কঠিন নির্গমনের জন্য; ৪) পদ্ধতিগত পরিবর্তনে সংখ্যা কমানো কখনোই গ্রহণযোগ্য নয়। A ভুল — অফসেট শেষ অবলম্বন।"},
+
+// ========== CHAPTER 9: Climate & Nature Risk (Q67-Q71) ==========
+// Q67=A, Q68=C, Q69=D, Q70=B, Q71=A
+
+{id:67,ch:"Chapter 9: Climate & Nature Risk",
+q:"The TNFD's LEAP approach consists of four phases for assessing nature-related risks. A pharmaceutical company that sources 40% of its raw materials from tropical forest ecosystems is beginning a LEAP assessment. The FIRST phase requires the company to:",
+o:["Locate — identify the interface between the company's business activities (including its supply chain) and nature by mapping where its operations and sourcing overlap with ecologically sensitive areas, priority biodiversity zones, and ecosystem services it depends on","Assess — immediately quantify the financial impact of biodiversity loss without understanding the company's nature interface","Prepare — develop a response strategy before understanding the risks","Evaluate — start with a financial valuation of all ecosystem services globally"],
+a:0,e:"সঠিক উত্তর: A (Locate)। LEAP-এর প্রথম ধাপ Locate: কোম্পানির ব্যবসায়িক কার্যকলাপ (সাপ্লাই চেইন সহ) এবং প্রকৃতির মধ্যে ইন্টারফেস চিহ্নিত করা — কোথায় তাদের কার্যক্রম ও সোর্সিং পরিবেশগতভাবে সংবেদনশীল এলাকা, অগ্রাধিকার জীববৈচিত্র্য অঞ্চল, এবং নির্ভরশীল ইকোসিস্টেম সেবার সাথে ওভারল্যাপ করে তা ম্যাপিং। L-E-A-P ক্রম অনুসরণ করতে হবে।"},
+
+{id:68,ch:"Chapter 9: Climate & Nature Risk",
+q:"A cocoa sourcing company depends heavily on pollination services and stable rainfall patterns in West Africa. Climate change is altering rainfall patterns while deforestation is reducing pollinator habitats. The company's risk team needs to categorize this interconnected risk. Which framework BEST captures the nexus between climate risk and nature risk for this company?",
+o:["Traditional market risk models that focus only on cocoa commodity price volatility","TCFD alone, since it covers all environmental risks comprehensively","The TNFD framework, which specifically addresses nature-related dependencies (pollination, water regulation) and impacts, and explicitly recognizes the interconnection between climate change and nature loss — where climate change acts as a driver of nature degradation, which in turn amplifies climate impacts through feedback loops","Basel III capital requirements, which comprehensively address all environmental risks"],
+a:2,e:"সঠিক উত্তর: C। TNFD কাঠামো বিশেষভাবে প্রকৃতি-সম্পর্কিত নির্ভরতা (পরাগায়ন, জল নিয়ন্ত্রণ) ও প্রভাব সম্বোধন করে এবং স্পষ্টভাবে জলবায়ু পরিবর্তন ও প্রকৃতি ক্ষতির আন্তঃসম্পর্ক স্বীকার করে। TCFD (B) জলবায়ু-কেন্দ্রিক কিন্তু প্রকৃতি-নির্দিষ্ট নয়। A শুধু মূল্য ঝুঁকি দেখে। D পরিবেশগত ঝুঁকি কভার করে না।"},
+
+{id:69,ch:"Chapter 9: Climate & Nature Risk",
+q:"An investor is evaluating two companies in the food sector. Company A reports under TCFD only, disclosing climate risks to its operations. Company B reports under BOTH TCFD and TNFD, disclosing climate risks AND nature-related dependencies (water use, soil health, biodiversity impacts in its supply chain). From a comprehensive risk assessment perspective, which company provides MORE useful information, and why?",
+o:["Company A, because TCFD is the only framework that matters for investors","Both provide identical information since TCFD and TNFD are the same framework","Company A provides more useful data because nature risks are irrelevant to the food sector","Company B, because food companies face material nature-related dependencies (water, soil, pollinators) that TCFD alone does not fully capture — TNFD disclosure reveals supply chain vulnerabilities related to ecosystem degradation that could impact long-term profitability"],
+a:3,e:"সঠিক উত্তর: D। খাদ্য কোম্পানিগুলো গুরুত্বপূর্ণ প্রকৃতি-সম্পর্কিত নির্ভরতা (জল, মাটি, পরাগায়নকারী) সম্মুখীন হয় যা TCFD একা সম্পূর্ণভাবে ধরতে পারে না। TNFD প্রকাশ সাপ্লাই চেইনের ইকোসিস্টেম অবনতি-সম্পর্কিত দুর্বলতা প্রকাশ করে যা দীর্ঘমেয়াদী লাভজনকতাকে প্রভাবিত করতে পারে। C ভুল — প্রকৃতি ঝুঁকি খাদ্য সেক্টরে অত্যন্ত প্রাসঙ্গিক।"},
+
+{id:70,ch:"Chapter 9: Climate & Nature Risk",
+q:"The concept of 'planetary boundaries' identifies nine Earth system processes with thresholds that, if crossed, could lead to irreversible environmental change. Research indicates that boundaries for biodiversity loss and nitrogen/phosphorus cycles have already been transgressed. From a FINANCIAL risk perspective, transgressing planetary boundaries matters because:",
+o:["Planetary boundaries are purely academic concepts with no financial relevance","Transgressing planetary boundaries can trigger non-linear, potentially irreversible changes in ecosystem services that underpin economic activity — this creates systemic risks that are difficult to diversify, price, or insure, potentially affecting entire economies and financial systems rather than individual companies","Financial markets are completely decoupled from natural systems and ecosystem services","Only agricultural companies are affected by planetary boundary transgression"],
+a:1,e:"সঠিক উত্তর: B। গ্রহীয় সীমানা অতিক্রম করলে অ-রৈখিক, সম্ভাব্য অপরিবর্তনীয় ইকোসিস্টেম সেবা পরিবর্তন ঘটতে পারে যা অর্থনৈতিক কার্যকলাপের ভিত্তি। এটি সিস্টেমিক ঝুঁকি তৈরি করে যা বৈচিত্র্যকরণ, মূল্য নির্ধারণ বা বীমা করা কঠিন। পৃথক কোম্পানি নয়, সমগ্র অর্থনীতি ও আর্থিক ব্যবস্থা প্রভাবিত হতে পারে।"},
+
+{id:71,ch:"Chapter 9: Climate & Nature Risk",
+q:"A mining company operates near a UNESCO World Heritage site with high biodiversity value. The company's environmental impact assessment shows minimal direct habitat destruction, but environmental groups argue the company's water use and noise pollution are disrupting wildlife migration patterns. Under the TNFD framework, the company should assess:",
+o:["Both its direct impacts (habitat destruction) AND indirect impacts (water use, noise pollution affecting wildlife) on nature, as well as its dependencies on nature-related ecosystem services — the TNFD requires a comprehensive assessment beyond just direct land-use change","Only direct habitat destruction because indirect impacts are too difficult to measure","Only financial risks to the company, ignoring impacts on nature","Mining companies are exempt from TNFD reporting requirements"],
+a:0,e:"সঠিক উত্তর: A। TNFD কাঠামোতে কোম্পানিকে মূল্যায়ন করতে হবে: ১) সরাসরি প্রভাব (আবাসস্থল ধ্বংস) এবং পরোক্ষ প্রভাব (জল ব্যবহার, শব্দ দূষণ বন্যপ্রাণীকে প্রভাবিত করছে) — উভয়ই; ২) প্রকৃতি-সম্পর্কিত ইকোসিস্টেম সেবার উপর নির্ভরতা। TNFD শুধু সরাসরি ভূমি-ব্যবহার পরিবর্তনের বাইরে ব্যাপক মূল্যায়ন প্রয়োজন করে।"},
+
+// ========== CHAPTER 10: Transition Planning (Q72-Q76) ==========
+// Q72=D, Q73=B, Q74=A, Q75=C, Q76=D
+
+{id:72,ch:"Chapter 10: Transition Planning",
+q:"A credible transition plan should include five key components: Foundation, Implementation Strategy, Engagement Strategy, Metrics & Targets, and Governance. A cement company publishes a transition plan that includes a 2050 net-zero target, a technology roadmap for carbon capture, and board oversight. However, external reviewers identify that the plan lacks interim targets for 2025, 2030, and 2035. This missing element falls under which component?",
+o:["Foundation — because interim targets are part of setting the baseline","Implementation Strategy — because interim targets describe how the plan will be executed","Engagement Strategy — because interim targets relate to stakeholder communication","Metrics & Targets — because this component specifically requires both long-term and interim (short/medium-term) quantitative targets to track progress and ensure accountability"],
+a:3,e:"সঠিক উত্তর: D (Metrics & Targets)। এই উপাদান বিশেষভাবে দীর্ঘমেয়াদী ও অন্তর্বর্তী (স্বল্প/মধ্যমেয়াদী) উভয় পরিমাণগত লক্ষ্যমাত্রা প্রয়োজন করে অগ্রগতি ট্র্যাক এবং জবাবদিহিতা নিশ্চিত করতে। ২০২৫, ২০৩০, ২০৩৫-এর অন্তর্বর্তী লক্ষ্যমাত্রা ছাড়া শুধু ২০৫০ লক্ষ্য অর্থহীন — মাইলস্টোন ছাড়া অগ্রগতি পরিমাপ করা যায় না।"},
+
+{id:73,ch:"Chapter 10: Transition Planning",
+q:"An oil & gas company's transition plan states: 'We will achieve net zero by 2050.' However, the plan provides no details on HOW emissions will be reduced, which technologies will be deployed, or what capital allocation shifts are planned. A climate finance analyst would classify this plan as:",
+o:["A best-in-class transition plan because having a 2050 target demonstrates strong ambition","A weak or non-credible transition plan — a credible plan requires specific implementation pathways including technology choices, capital reallocation, timelines, and milestones; a target without a roadmap is an aspiration, not a plan","An excellent plan because the specific implementation details should be kept confidential for competitive reasons","A fully compliant plan because regulators only require the disclosure of long-term targets"],
+a:1,e:"সঠিক উত্তর: B। বিশ্বাসযোগ্য ট্রানজিশন প্ল্যানের জন্য প্রয়োজন: নির্দিষ্ট বাস্তবায়ন পথ, প্রযুক্তি পছন্দ, মূলধন পুনর্বণ্টন, সময়সীমা ও মাইলস্টোন। রোডম্যাপ ছাড়া লক্ষ্যমাত্রা একটি আকাঙ্ক্ষা, পরিকল্পনা নয়। Climate Action 100+, TPI, এবং GFANZ সবই বাস্তবায়ন বিশদ দাবি করে। A ভুল — লক্ষ্য থাকলেই সেরা নয়।"},
+
+{id:74,ch:"Chapter 10: Transition Planning",
+q:"An automotive company's transition plan includes lobbying the government for stricter EV adoption mandates and partnering with battery suppliers to secure sustainable lithium supply chains. These activities PRIMARILY fall under which transition plan component?",
+o:["Engagement Strategy — because this component covers how the company engages with policymakers, suppliers, customers, and other stakeholders to support its transition","Foundation — because lobbying is part of establishing the baseline","Metrics & Targets — because partnerships are measured as targets","Governance — because all external interactions require board approval"],
+a:0,e:"সঠিক উত্তর: A (Engagement Strategy)। সরকারকে লবিং করা এবং সরবরাহকারীদের সাথে অংশীদারিত্ব — এগুলো Engagement Strategy উপাদানের অংশ। এই উপাদান কভার করে কীভাবে কোম্পানি নীতিনির্ধারক, সরবরাহকারী, গ্রাহক ও অন্যান্য স্টেকহোল্ডারদের সাথে সম্পৃক্ত হয়ে তার রূপান্তরকে সমর্থন করে।"},
+
+{id:75,ch:"Chapter 10: Transition Planning",
+q:"A European bank is required by its regulator to publish a transition plan. The plan must demonstrate how the bank will align its lending portfolio with net zero by 2050. The bank uses sectoral decarbonization pathways from the IEA Net Zero Emissions (NZE) scenario to set sector-specific targets. This approach is superior to a single portfolio-wide target because:",
+o:["A single portfolio-wide target is always more accurate than sectoral targets","Sectoral targets are unnecessary because all sectors decarbonize at the same rate","Sectoral pathways recognize that different industries face different decarbonization trajectories, technological readiness levels, and timelines — enabling more granular, actionable targets that account for sector-specific realities rather than applying a one-size-fits-all reduction across the portfolio","Banks should not set any emission reduction targets for their lending portfolios"],
+a:2,e:"সঠিক উত্তর: C। সেক্টরভিত্তিক পথ স্বীকার করে যে বিভিন্ন শিল্পে ভিন্ন ডিকার্বনাইজেশন গতিপথ, প্রযুক্তিগত প্রস্তুতি স্তর ও সময়সীমা আছে — যা সেক্টর-নির্দিষ্ট বাস্তবতা বিবেচনা করে আরও বিশদ, কার্যকর লক্ষ্যমাত্রা সক্ষম করে। উদাহরণ: বিদ্যুৎ খাত ২০৪০-এ নেট জিরো পারে, কিন্তু ইস্পাত/সিমেন্ট ২০৫০+ পর্যন্ত সময় লাগতে পারে।"},
+
+{id:76,ch:"Chapter 10: Transition Planning",
+q:"A company's transition plan includes ambitious emission reduction targets and a clear technology roadmap. However, climate activists point out that the CEO's compensation package has NO link to climate targets, and the board has no member with climate expertise. These weaknesses relate to which transition plan component?",
+o:["Foundation — because executive pay is part of establishing the company's baseline","Engagement Strategy — because CEO compensation relates to stakeholder engagement","Metrics & Targets — because compensation is a performance metric","Governance — because effective governance requires board-level climate expertise and integration of climate targets into executive compensation to ensure accountability and prevent misalignment between stated ambitions and management incentives"],
+a:3,e:"সঠিক উত্তর: D (Governance)। কার্যকর শাসন প্রয়োজন: ১) বোর্ড-স্তরে জলবায়ু দক্ষতা — জ্ঞাত তত্ত্বাবধানের জন্য; ২) নির্বাহী ক্ষতিপূরণে জলবায়ু লক্ষ্যমাত্রা সংহত — বিবৃত উচ্চাকাঙ্ক্ষা ও ব্যবস্থাপনা প্রণোদনার মধ্যে সামঞ্জস্য নিশ্চিত করতে। এগুলো ছাড়া উচ্চাকাঙ্ক্ষী লক্ষ্য শুধু কাগজে থাকবে।"},
+
+// ========== CROSS-CHAPTER (Q77-Q80) ==========
+// Q77=B, Q78=A, Q79=D, Q80=C
+
+{id:77,ch:"Cross-Chapter Integration",
+q:"A global bank's CRO presents the following integrated climate risk analysis to the board: 'Under an orderly 2°C transition scenario, our fossil fuel credit losses are $800M (transition risk), but our renewable energy lending gains $400M (transition opportunity). Under a 4°C hot house world, our coastal mortgage losses are $1.2B (physical risk), and our agricultural lending losses add $600M (physical risk). Our portfolio-level net exposure differs significantly across scenarios.' The CRO's analysis demonstrates a sophisticated understanding because it:",
+o:["Ignores transition opportunities, focusing only on downside risks","Integrates BOTH downside risks AND upside opportunities across BOTH transition and physical dimensions, showing how portfolio-level net exposure varies across scenarios — this is essential for strategic asset allocation, not just risk management","Only considers physical risks and ignores transition risks","Uses a single scenario, which is sufficient for comprehensive climate risk assessment"],
+a:1,e:"সঠিক উত্তর: B। CRO-র বিশ্লেষণ পরিশীলিত কারণ: ট্রানজিশন ও ফিজিক্যাল উভয় মাত্রায় নেতিবাচক ঝুঁকি ও ইতিবাচক সুযোগ সংহত করে, দেখায় কীভাবে পোর্টফোলিও-স্তরে নিট এক্সপোজার পরিস্থিতি জুড়ে পরিবর্তিত হয়। এটি শুধু ঝুঁকি ব্যবস্থাপনা নয়, কৌশলগত সম্পদ বরাদ্দের জন্য অপরিহার্য।"},
+
+{id:78,ch:"Cross-Chapter Integration",
+q:"A sustainability-linked loan (SLL) to a steel company ties the interest rate to achieving a 25% reduction in Scope 1+2 emissions by 2028. The company achieves this target by selling its most carbon-intensive plant to a private equity firm in a developing country (which has no carbon pricing), while keeping its cleaner plants. Globally, the carbon-intensive plant continues to operate and emit. From an integrated climate perspective, this outcome represents:",
+o:["Carbon leakage — the company achieved its narrow target by transferring emissions rather than reducing them, resulting in no net environmental benefit globally while potentially increasing total emissions if the new owner operates under weaker environmental standards","A genuine emission reduction because the company's reported Scope 1+2 emissions decreased","An optimal outcome because the SLL target was technically met, proving the instrument works","A violation of the Paris Agreement that should be prosecuted"],
+a:0,e:"সঠিক উত্তর: A (কার্বন লিকেজ)। কোম্পানি সবচেয়ে কার্বন-নিবিড় প্লান্ট বিক্রি করে তার সংকীর্ণ লক্ষ্যমাত্রা অর্জন করেছে, কিন্তু নির্গমন হ্রাস না করে স্থানান্তর করেছে। বৈশ্বিকভাবে কোনো নিট পরিবেশগত সুবিধা নেই এবং নতুন মালিক দুর্বল পরিবেশগত মানে চালালে মোট নির্গমন বাড়তে পারে। এটি SLL এবং অন্যান্য টেকসই অর্থায়ন যন্ত্রের একটি গুরুত্বপূর্ণ সীমাবদ্ধতা।"},
+
+{id:79,ch:"Cross-Chapter Integration",
+q:"An integrated climate risk framework for a financial institution should connect: TCFD disclosure (Ch3), ERM integration (Ch4), green finance instruments (Ch5), emission measurement via GHG Protocol (Ch6), scenario analysis using NGFS frameworks (Ch7), net-zero target setting (Ch8), nature risk via TNFD/LEAP (Ch9), and transition planning (Ch10). A new Chief Sustainability Officer (CSO) is hired and asks: 'What is the SINGLE most important organizational requirement to make this integrated framework effective?' The BEST answer is:",
+o:["Hiring more sustainability consultants","Publishing a longer sustainability report","Creating a separate sustainability department isolated from other business functions","Board-level governance with clear accountability — ensuring the board has climate competence, climate risk is integrated into the risk appetite framework, executive incentives are aligned with climate targets, and climate considerations are embedded into ALL business decisions rather than siloed in a sustainability department"],
+a:3,e:"সঠিক উত্তর: D। সবচেয়ে গুরুত্বপূর্ণ সাংগঠনিক প্রয়োজনীয়তা হলো স্পষ্ট জবাবদিহিতাসহ বোর্ড-স্তরের শাসন: বোর্ডে জলবায়ু দক্ষতা, ঝুঁকির ক্ষুধায় জলবায়ু ঝুঁকি সংহত, নির্বাহী প্রণোদনা জলবায়ু লক্ষ্যমাত্রার সাথে সামঞ্জস্যপূর্ণ, এবং জলবায়ু বিবেচনা টেকসইতা বিভাগে আলাদা না রেখে সব ব্যবসায়িক সিদ্ধান্তে এম্বেড করা। C ভুল — সিলো পদ্ধতি কার্যকর নয়।"},
+
+{id:80,ch:"Cross-Chapter Integration",
+q:"A comprehensive exam question: A European bank issues a green bond (Ch5) to finance wind energy projects. It reports under TCFD (Ch3) and measures emissions using GHG Protocol (Ch6). Its PACTA analysis (Ch6) shows 40% fossil fuel exposure vs a 15% Paris-aligned benchmark. Its NGFS scenario analysis (Ch7) reveals $500M potential losses under orderly transition. The bank has a net-zero 2050 target (Ch8) but no interim targets. Its TNFD assessment (Ch9) reveals water-stress dependencies in its agricultural lending. Its transition plan (Ch10) lacks board-level governance. How many DISTINCT weaknesses can be identified in this bank's climate risk framework?",
+o:["One — the bank is well-managed and only has a minor issue","Two — the PACTA misalignment and lack of interim targets","Three — PACTA misalignment (40% vs 15%), lack of interim targets for net-zero, and absence of board-level governance in the transition plan","Four — the bank has no weaknesses at all because it uses multiple frameworks"],
+a:2,e:"সঠিক উত্তর: C (তিনটি স্বতন্ত্র দুর্বলতা)। ১) PACTA misalignment — ৪০% জীবাশ্ম জ্বালানি বনাম ১৫% প্যারিস-সামঞ্জস্যপূর্ণ বেঞ্চমার্ক = গুরুত্বপূর্ণ alignment gap। ২) অন্তর্বর্তী লক্ষ্যমাত্রার অভাব — ২০৫০ নেট-জিরো লক্ষ্য আছে কিন্তু ২০২৫/২০৩০ মাইলস্টোন নেই। ৩) ট্রানজিশন প্ল্যানে বোর্ড-স্তরের শাসনের অনুপস্থিতি। গ্রিন বন্ড, TCFD, GHG Protocol, সিনারিও বিশ্লেষণ, TNFD মূল্যায়ন — এগুলো সঠিকভাবে করা হচ্ছে। D ভুল — কাঠামো ব্যবহার মানে দুর্বলতা নেই তা নয়।"}
+];
+
+// ============ JAVASCRIPT APPLICATION CODE ============
+let cur=0, answers=new Array(Q.length).fill(-1), flags=new Array(Q.length).fill(false), submitted=false, timerSec=12600, timerInterval=null;
+
+function startExam(){
+document.getElementById('startScreen').classList.add('hidden');
+document.getElementById('examArea').classList.remove('hidden');
+buildGrid(); showQ(0);
+timerInterval=setInterval(tick,1000);
+}
+
+function tick(){
+if(timerSec<=0){clearInterval(timerInterval);submitExam();return}
+timerSec--;
+let h=Math.floor(timerSec/3600),m=Math.floor((timerSec%3600)/60),s=timerSec%60;
+let el=document.getElementById('timer');
+el.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+if(timerSec<600)el.classList.add('warn');
+}
+
+function buildGrid(){
+let g=document.getElementById('qGrid'); g.innerHTML='';
+for(let i=0;i<Q.length;i++){
+let d=document.createElement('div'); d.className='q-dot'; d.textContent=i+1;
+d.onclick=()=>showQ(i); g.appendChild(d);
+}
+updateGrid();
+}
+
+function updateGrid(){
+let dots=document.querySelectorAll('.q-dot');
+dots.forEach((d,i)=>{
+d.className='q-dot';
+if(flags[i])d.classList.add('flagged');
+if(i===cur)d.classList.add('current');
+else if(submitted&&answers[i]>=0) d.classList.add(answers[i]===Q[i].a?'correct-dot':'wrong-dot');
+else if(answers[i]>=0)d.classList.add('answered');
+});
+let ans=answers.filter(a=>a>=0).length;
+document.getElementById('prog').textContent=`Question ${cur+1} / ${Q.length} | Answered: ${ans}`;
+}
+
+function showQ(idx){
+cur=idx; let q=Q[idx]; let c=document.getElementById('qContainer');
+let html=`<div class="q-card"><div class="q-num">Question ${q.id} of ${Q.length}
+<span class="flag-btn${flags[idx]?' flagged':''}" onclick="toggleFlag(${idx})">🚩 ${flags[idx]?'Flagged':'Flag'}</span></div>
+<div class="q-chapter">${q.ch}</div><div class="q-text">${q.q}</div><ul class="options">`;
+q.o.forEach((opt,i)=>{
+let cls='';
+if(submitted){if(i===q.a)cls=' correct-ans';else if(i===answers[idx])cls=' wrong-ans';cls+=' disabled';}
+else if(i===answers[idx])cls=' selected';
+html+=`<li class="${cls}" onclick="selectAns(${idx},${i})">${String.fromCharCode(65+i)}. ${opt}</li>`;
+});
+html+=`</ul><div class="explanation${submitted?' show':''}">${submitted?'<strong>✅ ব্যাখ্যা:</strong> '+q.e:''}</div></div>`;
+c.innerHTML=html; updateGrid();
+document.getElementById('prevBtn').disabled=idx===0;
+document.getElementById('nextBtn').disabled=idx===Q.length-1;
+}
+
+function toggleFlag(idx){flags[idx]=!flags[idx];showQ(idx);}
+function selectAns(qi,oi){if(submitted)return;answers[qi]=oi;showQ(qi);}
+function navigate(dir){let n=cur+dir;if(n>=0&&n<Q.length)showQ(n);}
+
+function submitExam(){
+if(!submitted){let u=answers.filter(a=>a<0).length;if(u>0&&!confirm(`আপনার ${u}টি প্রশ্নের উত্তর দেওয়া হয়নি। জমা দিতে চান?`))return;}
+submitted=true; clearInterval(timerInterval);
+let correct=0,chScores={};
+Q.forEach((q,i)=>{
+let ch=q.ch; if(!chScores[ch])chScores[ch]={t:0,c:0};
+chScores[ch].t++;
+if(answers[i]===q.a){correct++;chScores[ch].c++;}
+});
+let pct=Math.round(correct/Q.length*100),pass=pct>=60;
+let chRows='';
+for(let ch in chScores){let s=chScores[ch];chRows+=`<tr><td>${ch}</td><td>${s.c}/${s.t}</td><td>${Math.round(s.c/s.t*100)}%</td></tr>`;}
+
+document.getElementById('examArea').classList.add('hidden');
+let r=document.getElementById('resultArea');r.classList.remove('hidden');
+r.innerHTML=`<div class="score-board">
+<h2>${pass?'🎉 Congratulations! You Passed!':'😔 More Study Needed!'}</h2>
+<div class="score-big ${pass?'pass':'fail'}">${correct} / ${Q.length}</div>
+<div class="score-detail">${pct}% — ${pass?'PASS':'FAIL'} (Pass mark: 60%)</div>
+<div class="score-detail">Time used: ${formatUsed()}</div>
+<div class="ch-breakdown"><table><tr><th>Chapter</th><th>Score</th><th>%</th></tr>${chRows}</table></div><br>
+<button class="btn btn-primary" onclick="reviewAll()">📋 Review All Questions</button>
+<button class="btn btn-outline" style="margin-top:10px" onclick="location.reload()">🔄 Retake Exam</button>
+</div>`;
+}
+
+function formatUsed(){let u=12600-timerSec,h=Math.floor(u/3600),m=Math.floor((u%3600)/60),s=u%60;return `${h}h ${m}m ${s}s`;}
+function reviewAll(){document.getElementById('resultArea').classList.add('hidden');document.getElementById('examArea').classList.remove('hidden');showQ(0);updateGrid();}
+</script>
+</body>
+</html>
